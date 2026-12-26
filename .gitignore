@@ -1,0 +1,7 @@
+game/
+third_party/
+sign.jks
+app/build/
+app/.cxx/
+.gradle/
+app/src/main/jniLibs/

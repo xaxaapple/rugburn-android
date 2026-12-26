@@ -1,0 +1,221 @@
+package dev.rugburn.android;
+
+import android.app.Activity;
+import android.app.ActivityManager;
+import android.app.AlertDialog;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.*;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.*;
+
+/** What happens before the game: graphics, driver, touch settings, reports. */
+public final class LauncherActivity extends Activity {
+    private static final int PICK_DRIVER = 1, SAVE_LOG = 2;
+    private static final String[] QUALITY = {
+        "Максимум моделей + гибридные лучи (по умолчанию)", "Extreme-модели + гибридные лучи",
+        "Полная трассировка лучей (очень тяжело)", "Без лучей (самый быстрый)", "Как настроено в самой игре"};
+    private static final String[] SCALE = {"100% пикселей", "75% + апскейлер игры", "50% + апскейлер игры"};
+
+    private SharedPreferences prefs;
+    private Spinner drivers;
+    private List<Drivers.Driver> found;
+    private TextView info;
+
+    static {
+        System.loadLibrary("launcher");
+    }
+
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        prefs = getSharedPreferences("launcher", MODE_PRIVATE);
+        LinearLayout column = new LinearLayout(this);
+        column.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (20 * getResources().getDisplayMetrics().density);
+        column.setPadding(pad, pad, pad, pad);
+
+        title(column, "RUG BURN");
+        button(column, "▶  ИГРАТЬ", this::play);
+
+        title(column, "Графика");
+        spinner(column, QUALITY, "quality");
+        spinner(column, SCALE, "scale");
+
+        title(column, "Vulkan-драйвер");
+        drivers = new Spinner(this);
+        column.addView(drivers);
+        button(column, "Импортировать Turnip (.zip)", () -> {
+            Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+            startActivityForResult(pick, PICK_DRIVER);
+        });
+        button(column, "Удалить выбранный драйвер", this::remove);
+        button(column, "Проверить драйвер", this::probe);
+        info = new TextView(this);
+        info.setTextIsSelectable(true);
+        column.addView(info);
+
+        title(column, "Сенсорное управление");
+        slider(column, "Размер кнопок", "size", 60, 140, 100);
+        slider(column, "Прозрачность", "alpha", 15, 100, 55);
+        slider(column, "Чувствительность прицела", "look", 30, 250, 100);
+        check(column, "Автогаз (кнопка тормоза остаётся)", "autogas");
+        check(column, "Вибрация", "haptics");
+
+        title(column, "Отчёты");
+        button(column, "Сохранить лог игры", () -> {
+            Intent save = new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("text/plain")
+                .putExtra(Intent.EXTRA_TITLE, "rugburn-log.txt");
+            startActivityForResult(save, SAVE_LOG);
+        });
+
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(column);
+        scroll.setFitsSystemWindows(true);
+        setContentView(scroll);
+        refresh();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        File crash = new File(getFilesDir(), "crash.txt");
+        if (crash.isFile()) {
+            try {
+                String text = new String(Files.readAllBytes(crash.toPath()), StandardCharsets.UTF_8);
+                info.setText("Прошлый запуск упал:\n" + text);
+            } catch (IOException ignored) {
+            }
+            crash.delete();
+        }
+    }
+
+    private void title(LinearLayout to, String text) {
+        TextView view = new TextView(this);
+        view.setText(text);
+        view.setTextSize(20);
+        view.setPadding(0, 24, 0, 8);
+        to.addView(view);
+    }
+
+    private void button(LinearLayout to, String text, Runnable action) {
+        Button b = new Button(this);
+        b.setText(text);
+        b.setOnClickListener(v -> action.run());
+        to.addView(b);
+    }
+
+    private void spinner(LinearLayout to, String[] items, String key) {
+        Spinner s = new Spinner(this);
+        s.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, items));
+        s.setSelection(prefs.getInt(key, 0));
+        s.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            public void onItemSelected(AdapterView<?> a, View v, int position, long id) {
+                prefs.edit().putInt(key, position).apply();
+            }
+            public void onNothingSelected(AdapterView<?> a) {}
+        });
+        to.addView(s);
+    }
+
+    private void slider(LinearLayout to, String label, String key, int min, int max, int usual) {
+        TextView text = new TextView(this);
+        SeekBar bar = new SeekBar(this);
+        bar.setMin(min);
+        bar.setMax(max);
+        bar.setProgress(prefs.getInt(key, usual));
+        text.setText(label + ": " + bar.getProgress() + "%");
+        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(SeekBar s, int value, boolean user) {
+                text.setText(label + ": " + value + "%");
+                prefs.edit().putInt(key, value).apply();
+            }
+            public void onStartTrackingTouch(SeekBar s) {}
+            public void onStopTrackingTouch(SeekBar s) {}
+        });
+        to.addView(text);
+        to.addView(bar);
+    }
+
+    private void check(LinearLayout to, String label, String key) {
+        CheckBox box = new CheckBox(this);
+        box.setText(label);
+        box.setChecked(prefs.getBoolean(key, key.equals("haptics")));
+        box.setOnCheckedChangeListener((b, on) -> prefs.edit().putBoolean(key, on).apply());
+        to.addView(box);
+    }
+
+    private void refresh() {
+        found = Drivers.list(this);
+        List<String> names = new ArrayList<>();
+        names.add("Системный драйвер Qualcomm");
+        for (Drivers.Driver d : found) names.add(d.title);
+        drivers.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, names));
+        String chosen = prefs.getString("driver", "");
+        for (int i = 0; i < found.size(); i++)
+            if (found.get(i).dir.getName().equals(chosen)) drivers.setSelection(i + 1);
+    }
+
+    private String chosenDriver() {
+        int i = drivers.getSelectedItemPosition() - 1;
+        return i < 0 || i >= found.size() ? "" : found.get(i).dir.getName();
+    }
+
+    private void play() {
+        killGame();
+        prefs.edit().putString("driver", chosenDriver()).commit();
+        startActivity(new Intent(this, GameActivity.class));
+    }
+
+    /** A driver cannot be swapped inside a running process: the game has its own, and it starts fresh. */
+    private void killGame() {
+        ActivityManager am = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
+        for (ActivityManager.RunningAppProcessInfo p : am.getRunningAppProcesses())
+            if (p.processName.equals(getPackageName() + ":game")) android.os.Process.killProcess(p.pid);
+    }
+
+    private void probe() {
+        prefs.edit().putString("driver", chosenDriver()).commit();
+        killGame();
+        startActivity(new Intent(this, ProbeActivity.class));
+    }
+
+    private void remove() {
+        String name = chosenDriver();
+        if (name.isEmpty()) return;
+        new AlertDialog.Builder(this).setMessage("Удалить этот драйвер?")
+            .setPositiveButton("Удалить", (d, w) -> {
+                Drivers.delete(new File(Drivers.root(this), name));
+                prefs.edit().putString("driver", "").apply();
+                refresh();
+            })
+            .setNegativeButton("Отмена", null).show();
+    }
+
+    @Override
+    protected void onActivityResult(int request, int result, Intent data) {
+        if (result != RESULT_OK || data == null || data.getData() == null) return;
+        Uri uri = data.getData();
+        try {
+            if (request == PICK_DRIVER) {
+                Drivers.Driver d = Drivers.importZip(this, uri);
+                prefs.edit().putString("driver", d.dir.getName()).apply();
+                refresh();
+                info.setText("Импортирован: " + d.title + ". Нажмите «Проверить драйвер».");
+            } else if (request == SAVE_LOG) {
+                File log = new File(getFilesDir(), "log.txt");
+                try (OutputStream out = getContentResolver().openOutputStream(uri)) {
+                    if (log.isFile()) Files.copy(log.toPath(), out);
+                }
+            }
+        } catch (IOException e) {
+            info.setText("Ошибка: " + e.getMessage());
+        }
+    }
+}

@@ -1,0 +1,41 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "dev.rugburn.android"
+    compileSdk 36
+    ndkVersion "28.2.13676358"
+
+    defaultConfig {
+        applicationId "dev.rugburn.android"
+        minSdk 31
+        targetSdk 35
+        versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1") as int)
+        versionName "0.1"
+        ndk { abiFilters "arm64-v8a" }
+        externalNativeBuild {
+            cmake { arguments "-DADRENOTOOLS_DIR=${rootDir}/third_party/libadrenotools", "-DANDROID_STL=c++_shared" }
+        }
+    }
+    externalNativeBuild { cmake { path "src/main/cpp/CMakeLists.txt"; version "3.22.1" } }
+    // The game's own files, put here by the workflow.
+    sourceSets { main { assets.srcDirs = ["${rootDir}/game/assets"] } }
+    // libadrenotools needs its hooks as real files on disk.
+    packaging { jniLibs { useLegacyPackaging true; pickFirsts += ['**/libc++_shared.so'] } }
+    androidResources { noCompress "glb", "ttf" }
+    signingConfigs {
+        release {
+            storeFile file("${rootDir}/sign.jks")
+            storePassword System.getenv("SIGN_PASSWORD") ?: "android"
+            keyAlias "rugburn"
+            keyPassword System.getenv("SIGN_PASSWORD") ?: "android"
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.release; minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies {
+    // The version android-activity 0.6 carries the native glue of.
+    implementation "androidx.games:games-activity:4.4.0"
+    implementation "androidx.appcompat:appcompat:1.7.1"
+}

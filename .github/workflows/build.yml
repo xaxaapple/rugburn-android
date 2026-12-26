@@ -1,0 +1,87 @@
+name: APK
+on:
+  push:
+  workflow_dispatch:
+
+env:
+  # The commit this port was written against. A newer one may no longer take the patches.
+  UPSTREAM: 0081d013a400833c8a012c5fbd32dbb405c3d609
+  ADRENOTOOLS: 8fae8ce254dfc1344527e05301e43f37dea2df80
+  GAME_RELEASE: "1"
+  CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "4"
+  CARGO_PROFILE_RELEASE_STRIP: symbols
+  RUSTFLAGS: -C link-arg=-Wl,-z,max-page-size=16384
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+
+      - name: Game and driver loader
+        run: |
+          git clone https://github.com/hold-my-keyboard/rug-burn game
+          git -C game checkout -q "$UPSTREAM"
+          git clone https://github.com/bylaws/libadrenotools third_party/libadrenotools
+          git -C third_party/libadrenotools checkout -q "$ADRENOTOOLS"
+          git -C third_party/libadrenotools submodule update --init --recursive
+
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: android-actions/setup-android@v3
+      - name: SDK and NDK
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1" >/dev/null
+
+      - name: Rust
+        working-directory: game
+        run: |
+          # rust-toolchain.toml of the game picks the version.
+          rustup target add aarch64-linux-android
+          cd "$RUNNER_TEMP" && cargo +stable install cargo-ndk --version 4.1.2 --locked
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            game/target
+          key: rust-${{ env.UPSTREAM }}-${{ hashFiles('port/**') }}
+          restore-keys: rust-${{ env.UPSTREAM }}-
+
+      - name: Apply the port
+        run: python3 port/apply.py game
+
+      - name: Game library
+        working-directory: game
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/28.2.13676358
+        run: cargo ndk --target arm64-v8a --platform 31 --link-libcxx-shared --output-dir ../app/src/main/jniLibs build --release -p game_client --lib --no-default-features
+
+      - name: Signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          SIGN_PASSWORD: ${{ secrets.SIGN_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > sign.jks
+          else
+            echo "No KEYSTORE_BASE64 secret: signing with a throwaway key (uninstall before updating)."
+            keytool -genkeypair -keystore sign.jks -alias rugburn -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "${SIGN_PASSWORD:-android}" -keypass "${SIGN_PASSWORD:-android}" -dname CN=rugburn
+          fi
+
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.14.3" }
+      - name: APK
+        env:
+          SIGN_PASSWORD: ${{ secrets.SIGN_PASSWORD }}
+        run: gradle assembleRelease --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rugburn-apk
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
