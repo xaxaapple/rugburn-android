@@ -30,6 +30,15 @@ public final class GameActivity extends com.google.androidgamesdk.GameActivity {
             setenv("GAME_CACHE_DIR", new File(getCacheDir(), "textures"));
             setenv("RUGBURN_CRASH", new File(getFilesDir(), "crash.txt"));
             Os.setenv("RUGBURN_ARGS", arguments(prefs), true);
+            // The game only logs trouble by itself; which chip and which rays it found matter here.
+            Os.setenv("RUST_LOG", "info,wgpu_hal=warn,wgpu_core=warn,naga=warn", true);
+            // Turnip reads this itself. Unstable Adreno 8xx drivers lose the device without it.
+            String[] turnip = {"sysmem,flushall", "sysmem", ""};
+            String debug = turnip[prefs.getInt("turnip", 0)];
+            if (!debug.isEmpty()) Os.setenv("TU_DEBUG", debug, true);
+            if (prefs.getInt("quality", 0) == 3) Os.setenv("RUGBURN_NO_RT", "1", true);
+            android.util.Log.i("rugburn", "start: quality=" + prefs.getInt("quality", 0) + " scale="
+                + prefs.getInt("scale", 0) + " driver=" + prefs.getString("driver", "system") + " TU_DEBUG=" + debug);
         } catch (IOException | ErrnoException e) {
             throw new RuntimeException(e);
         }
@@ -77,7 +86,7 @@ public final class GameActivity extends com.google.androidgamesdk.GameActivity {
         long handle = d == null ? 0 : Bridge.openDriver(getApplicationInfo().nativeLibraryDir + "/",
             d.dir.getAbsolutePath() + "/", d.library);
         if (handle == 0) {
-            android.widget.Toast.makeText(this, "Драйвер не загрузился, используется системный", 1).show();
+            android.widget.Toast.makeText(this, "Драйвер не загрузился, используется системный", android.widget.Toast.LENGTH_LONG).show();
             return;
         }
         try {
@@ -114,7 +123,7 @@ public final class GameActivity extends com.google.androidgamesdk.GameActivity {
     private void startLog() {
         try {
             logcat = new ProcessBuilder("logcat", "--pid=" + android.os.Process.myPid(), "-f",
-                new File(getFilesDir(), "log.txt").getAbsolutePath(), "-r", "4096", "-n", "1").start();
+                new File(getFilesDir(), "log.txt").getAbsolutePath(), "-r", "16384", "-n", "1").start();
         } catch (IOException ignored) {
         }
     }

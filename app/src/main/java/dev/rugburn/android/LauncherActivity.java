@@ -20,8 +20,11 @@ public final class LauncherActivity extends Activity {
     private static final int PICK_DRIVER = 1, SAVE_LOG = 2;
     private static final String[] QUALITY = {
         "Максимум моделей + гибридные лучи (по умолчанию)", "Extreme-модели + гибридные лучи",
-        "Полная трассировка лучей (очень тяжело)", "Без лучей (самый быстрый)", "Как настроено в самой игре"};
+        "Полная трассировка лучей (очень тяжело)", "Без лучей (трассировка выключена совсем)", "Как настроено в самой игре"};
     private static final String[] SCALE = {"100% пикселей", "75% + апскейлер игры", "50% + апскейлер игры"};
+
+    private static final String[] TURNIP = {
+        "Стабильный: sysmem + flushall", "Только sysmem", "Без обходов (быстрее всего)"};
 
     private SharedPreferences prefs;
     private Spinner drivers;
@@ -55,6 +58,7 @@ public final class LauncherActivity extends Activity {
             Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
             startActivityForResult(pick, PICK_DRIVER);
         });
+        spinner(column, TURNIP, "turnip");
         button(column, "Удалить выбранный драйвер", this::remove);
         button(column, "Проверить драйвер", this::probe);
         info = new TextView(this);

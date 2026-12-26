@@ -107,6 +107,48 @@ fn custom_driver_entry() -> Option<ash::Entry> {
     None
 }
 ''')
+# "No rays" has to mean that the device is opened without them: then nothing builds ray structures.
+edit("vendor/wgpu-hal/src/vulkan/adapter.rs", "features: available_features,",
+     """features: if std::env::var_os("RUGBURN_NO_RT").is_some() {
+                available_features.difference(
+                    wgt::Features::EXPERIMENTAL_RAY_QUERY
+                        | wgt::Features::EXPERIMENTAL_RAY_HIT_VERTEX_RETURN
+                        | wgt::Features::EXPERIMENTAL_RAY_TRACING_PIPELINES,
+                )
+            } else {
+                available_features
+            },""")
+
+# Say what was asked of the allocator when it refuses.
+device = dest / "src/vulkan/device.rs"
+text = device.read_text()
+opening = ".allocate(&gpu_allocator::vulkan::AllocationCreateDesc {"
+parts = text.split(opening)
+if len(parts) < 4:
+    sys.exit("wgpu-hal: allocation calls not found")
+text = parts[0]
+for part in parts[1:]:
+    depth, i = 1, 0
+    while depth:
+        depth += {"{": 1, "}": -1}.get(part[i], 0)
+        i += 1
+    text += ".allocate(&logged(gpu_allocator::vulkan::AllocationCreateDesc {" + part[:i] + ")" + part[i:]
+text += """
+fn logged(
+    desc: gpu_allocator::vulkan::AllocationCreateDesc<'_>,
+) -> gpu_allocator::vulkan::AllocationCreateDesc<'_> {
+    let r = desc.requirements;
+    if r.size == 0 || !r.alignment.is_power_of_two() || r.memory_type_bits == 0 {
+        log::error!(
+            "bad allocation {:?}: size {} alignment {} memory types {:#x}",
+            desc.name, r.size, r.alignment, r.memory_type_bits
+        );
+    }
+    desc
+}
+"""
+device.write_text(text)
+
 edit("Cargo.toml", "[workspace.package]",
      "[patch.crates-io]\nwgpu-hal = { path = \"vendor/wgpu-hal\" }\n\n[workspace.package]")
 edit("Cargo.toml", 'exclude = ["target"]', 'exclude = ["target", "vendor/wgpu-hal"]')
