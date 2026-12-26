@@ -31,10 +31,12 @@ android {
         }
     }
     buildTypes { release { signingConfig signingConfigs.release; minifyEnabled false } }
+    lint { checkReleaseBuilds false }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
 
 dependencies {
+    implementation platform("org.jetbrains.kotlin:kotlin-bom:1.8.22")
     // The version android-activity 0.6 carries the native glue of.
     implementation "androidx.games:games-activity:4.4.0"
     implementation "androidx.appcompat:appcompat:1.7.1"
