@@ -43,6 +43,12 @@ public final class GameActivity extends com.google.androidgamesdk.GameActivity {
             throw new RuntimeException(e);
         }
         startLog();
+        try {
+            // The game reads this once: Russian on a Russian phone, English on any other.
+            Os.setenv("RUGBURN_LANG", java.util.Locale.getDefault().getLanguage(), true);
+        } catch (ErrnoException e) {
+            throw new RuntimeException(e);
+        }
         System.loadLibrary("launcher");
         loadDriver(prefs.getString("driver", ""));
         System.loadLibrary("rugburn");
@@ -86,7 +92,7 @@ public final class GameActivity extends com.google.androidgamesdk.GameActivity {
         long handle = d == null ? 0 : Bridge.openDriver(getApplicationInfo().nativeLibraryDir + "/",
             d.dir.getAbsolutePath() + "/", d.library);
         if (handle == 0) {
-            android.widget.Toast.makeText(this, "Драйвер не загрузился, используется системный", android.widget.Toast.LENGTH_LONG).show();
+            android.widget.Toast.makeText(this, L.t("Драйвер не загрузился, используется системный", "The driver did not load, using the system one"), android.widget.Toast.LENGTH_LONG).show();
             return;
         }
         try {
@@ -131,6 +137,7 @@ public final class GameActivity extends com.google.androidgamesdk.GameActivity {
     private final Runnable poll = new Runnable() {
         public void run() {
             touch.setDriving(Bridge.scene() == 1);
+            touch.setFps(Bridge.fps());
             int rumble = Bridge.rumble();
             if (rumble != 0 && haptics) vibrate(rumble >>> 16, rumble & 0xffff);
             handler.postDelayed(this, 32);

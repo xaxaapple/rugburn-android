@@ -19,12 +19,12 @@ import java.util.*;
 public final class LauncherActivity extends Activity {
     private static final int PICK_DRIVER = 1, SAVE_LOG = 2;
     private static final String[] QUALITY = {
-        "Максимум моделей + гибридные лучи (по умолчанию)", "Extreme-модели + гибридные лучи",
-        "Полная трассировка лучей (очень тяжело)", "Без лучей (трассировка выключена совсем)", "Как настроено в самой игре"};
-    private static final String[] SCALE = {"100% пикселей", "75% + апскейлер игры", "50% + апскейлер игры"};
+        L.t("Максимум моделей + гибридные лучи (по умолчанию)", "Full models + hybrid rays (default)"), L.t("Extreme-модели + гибридные лучи", "Extreme models + hybrid rays"),
+        L.t("Полная трассировка лучей (очень тяжело)", "Full ray tracing (very heavy)"), L.t("Без лучей (трассировка выключена совсем)", "No rays (ray tracing off entirely)"), L.t("Как настроено в самой игре", "As set in the game itself")};
+    private static final String[] SCALE = {L.t("100% пикселей", "100% of pixels"), L.t("75% + апскейлер игры", "75% + the game's upscaler"), L.t("50% + апскейлер игры", "50% + the game's upscaler")};
 
     private static final String[] TURNIP = {
-        "Стабильный: sysmem + flushall", "Только sysmem", "Без обходов (быстрее всего)"};
+        L.t("Стабильный: sysmem + flushall", "Stable: sysmem + flushall"), L.t("Только sysmem", "sysmem only"), L.t("Без обходов (быстрее всего)", "No workarounds (fastest)")};
 
     private SharedPreferences prefs;
     private Spinner drivers;
@@ -45,35 +45,36 @@ public final class LauncherActivity extends Activity {
         column.setPadding(pad, pad, pad, pad);
 
         title(column, "RUG BURN");
-        button(column, "▶  ИГРАТЬ", this::play);
+        button(column, L.t("▶  ИГРАТЬ", "▶  PLAY"), this::play);
 
-        title(column, "Графика");
+        title(column, L.t("Графика", "Graphics"));
         spinner(column, QUALITY, "quality");
         spinner(column, SCALE, "scale");
 
-        title(column, "Vulkan-драйвер");
+        title(column, L.t("Vulkan-драйвер", "Vulkan driver"));
         drivers = new Spinner(this);
         column.addView(drivers);
-        button(column, "Импортировать Turnip (.zip)", () -> {
+        button(column, L.t("Импортировать Turnip (.zip)", "Import Turnip (.zip)"), () -> {
             Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
             startActivityForResult(pick, PICK_DRIVER);
         });
         spinner(column, TURNIP, "turnip");
-        button(column, "Удалить выбранный драйвер", this::remove);
-        button(column, "Проверить драйвер", this::probe);
+        button(column, L.t("Удалить выбранный драйвер", "Remove the selected driver"), this::remove);
+        button(column, L.t("Проверить драйвер", "Check the driver"), this::probe);
         info = new TextView(this);
         info.setTextIsSelectable(true);
         column.addView(info);
 
-        title(column, "Сенсорное управление");
-        slider(column, "Размер кнопок", "size", 60, 140, 100);
-        slider(column, "Прозрачность", "alpha", 15, 100, 55);
-        slider(column, "Чувствительность прицела", "look", 30, 250, 100);
-        check(column, "Автогаз (кнопка тормоза остаётся)", "autogas");
-        check(column, "Вибрация", "haptics");
+        title(column, L.t("Сенсорное управление", "Touch controls"));
+        slider(column, L.t("Размер кнопок", "Button size"), "size", 60, 140, 100);
+        slider(column, L.t("Прозрачность", "Opacity"), "alpha", 15, 100, 55);
+        slider(column, L.t("Чувствительность прицела", "Aim sensitivity"), "look", 30, 250, 100);
+        check(column, L.t("Автогаз (кнопка тормоза остаётся)", "Auto throttle (the brake button stays)"), "autogas");
+        check(column, L.t("Вибрация", "Vibration"), "haptics");
+        check(column, L.t("Счётчик FPS", "FPS counter"), "fps");
 
-        title(column, "Отчёты");
-        button(column, "Сохранить лог игры", () -> {
+        title(column, L.t("Отчёты", "Reports"));
+        button(column, L.t("Сохранить лог игры", "Save the game log"), () -> {
             Intent save = new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("text/plain")
                 .putExtra(Intent.EXTRA_TITLE, "rugburn-log.txt");
             startActivityForResult(save, SAVE_LOG);
@@ -93,7 +94,7 @@ public final class LauncherActivity extends Activity {
         if (crash.isFile()) {
             try {
                 String text = new String(Files.readAllBytes(crash.toPath()), StandardCharsets.UTF_8);
-                info.setText("Прошлый запуск упал:\n" + text);
+                info.setText(L.t("Прошлый запуск упал:\n", "The last run crashed:\n") + text);
             } catch (IOException ignored) {
             }
             crash.delete();
@@ -150,7 +151,7 @@ public final class LauncherActivity extends Activity {
     private void check(LinearLayout to, String label, String key) {
         CheckBox box = new CheckBox(this);
         box.setText(label);
-        box.setChecked(prefs.getBoolean(key, key.equals("haptics")));
+        box.setChecked(prefs.getBoolean(key, key.equals("haptics") || key.equals("fps")));
         box.setOnCheckedChangeListener((b, on) -> prefs.edit().putBoolean(key, on).apply());
         to.addView(box);
     }
@@ -158,7 +159,7 @@ public final class LauncherActivity extends Activity {
     private void refresh() {
         found = Drivers.list(this);
         List<String> names = new ArrayList<>();
-        names.add("Системный драйвер Qualcomm");
+        names.add(L.t("Системный драйвер Qualcomm", "Qualcomm system driver"));
         for (Drivers.Driver d : found) names.add(d.title);
         drivers.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, names));
         String chosen = prefs.getString("driver", "");
@@ -193,13 +194,13 @@ public final class LauncherActivity extends Activity {
     private void remove() {
         String name = chosenDriver();
         if (name.isEmpty()) return;
-        new AlertDialog.Builder(this).setMessage("Удалить этот драйвер?")
-            .setPositiveButton("Удалить", (d, w) -> {
+        new AlertDialog.Builder(this).setMessage(L.t("Удалить этот драйвер?", "Remove this driver?"))
+            .setPositiveButton(L.t("Удалить", "Remove"), (d, w) -> {
                 Drivers.delete(new File(Drivers.root(this), name));
                 prefs.edit().putString("driver", "").apply();
                 refresh();
             })
-            .setNegativeButton("Отмена", null).show();
+            .setNegativeButton(L.t("Отмена", "Cancel"), null).show();
     }
 
     @Override
@@ -211,7 +212,7 @@ public final class LauncherActivity extends Activity {
                 Drivers.Driver d = Drivers.importZip(this, uri);
                 prefs.edit().putString("driver", d.dir.getName()).apply();
                 refresh();
-                info.setText("Импортирован: " + d.title + ". Нажмите «Проверить драйвер».");
+                info.setText(L.t("Импортирован: ", "Imported: ") + d.title + L.t(". Нажмите «Проверить драйвер».", ". Press “Check the driver”."));
             } else if (request == SAVE_LOG) {
                 File log = new File(getFilesDir(), "log.txt");
                 try (OutputStream out = getContentResolver().openOutputStream(uri)) {
@@ -219,7 +220,7 @@ public final class LauncherActivity extends Activity {
                 }
             }
         } catch (IOException e) {
-            info.setText("Ошибка: " + e.getMessage());
+            info.setText(L.t("Ошибка: ", "Error: ") + e.getMessage());
         }
     }
 }

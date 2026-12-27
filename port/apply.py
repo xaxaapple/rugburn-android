@@ -65,6 +65,133 @@ edit("crates/game_client/src/input/grip.rs",
      "    let Ok(mut cursor) = cursors.single_mut() else {",
      "    if cfg!(target_os = \"android\") {\n        return;\n    }\n    let Ok(mut cursor) = cursors.single_mut() else {")
 
+# A phone is small and dense: 2340x1080 at density 3 wants a scale of 0.33, below upstream's
+# floor of 0.5, which cut the bottom off every menu.
+layout = "crates/game_client/src/ui/layout.rs"
+edit(layout, "const MIN_SCALE: f32 = 0.5;",
+     "const MIN_SCALE: f32 = if cfg!(target_os = \"android\") { 0.25 } else { 0.5 };")
+# The screens that can take it are drawn a little larger: the settings scroll, the main menu has a
+# smaller logo, and the instruments of a match sit in the corners.
+edit(layout, "    mut metrics: ResMut<ViewMetrics>,\n) {",
+     """    mut metrics: ResMut<ViewMetrics>,
+    scopes: Query<&Name, With<NavScope>>,
+    home: Option<Res<State<crate::state::MenuPage>>>,
+    view: Option<Res<State<crate::state::MatchView>>>,
+    pause: Option<Res<State<crate::state::PauseState>>>,
+) {""")
+edit(layout, "    let wanted = (logical.y / DESIGN_HEIGHT)\n",
+     """    let height = if !cfg!(target_os = "android") {
+        DESIGN_HEIGHT
+    } else if scopes.iter().any(|name| name.as_str() == "Settings") {
+        900.0
+    } else if view.is_some_and(|v| *v.get() == crate::state::MatchView::Driving)
+        && !pause.is_some_and(|p| *p.get() == crate::state::PauseState::Paused)
+    {
+        900.0
+    } else if home.is_some_and(|p| *p.get() == crate::state::MenuPage::Home) {
+        980.0
+    } else {
+        DESIGN_HEIGHT
+    };
+    let wanted = (logical.y / height)
+""")
+edit("crates/game_client/src/menus/home.rs", "const LETTERS: f32 = 184.0;",
+     "const LETTERS: f32 = if cfg!(target_os = \"android\") { 140.0 } else { 184.0 };")
+
+# Russian on a Russian phone: the game draws its words in three ways, and each asks first.
+for name, to in (("i18n.rs", "i18n.rs"), ("ru.txt", "ru.txt")):
+    shutil.copy(HERE / name, ROOT / "crates/game_client/src" / to)
+edit("crates/game_client/src/main.rs", "mod android;\n", "mod android;\nmod i18n;\n")
+edit("crates/game_client/src/ui/art/sticker.rs", "Shape::text(&self.text, ",
+     "Shape::text(&crate::i18n::tr(&self.text), ")
+ink = "crates/game_client/src/hud/ink/mod.rs"
+edit(ink, """        paint: Paint,
+    ) -> f32 {
+        let width = self.width(text, size, face);""", """        paint: Paint,
+    ) -> f32 {
+        let text = &*crate::i18n::tr(text);
+        let width = self.width(text, size, face);""")
+edit(ink, """    pub fn width(&mut self, text: &str, size: f32, face: Face) -> f32 {
+""", """    pub fn width(&mut self, text: &str, size: f32, face: Face) -> f32 {
+        let text = crate::i18n::tr(text);
+""")
+edit("crates/game_client/src/hud/ink/atlas.rs", "(' '..='~').map(move |letter| (face, letter))",
+     "(' '..='~').chain('А'..='я').chain(['Ё', 'ё']).map(move |letter| (face, letter))")
+
+# The instruments, out from under the thumbs: the radar goes to the top left, and the dial, the
+# damage and the weapons gather, a little smaller, in the free middle of the lower edge.
+PHONE = 'cfg!(target_os = "android")'
+hud = "crates/game_client/src/hud/"
+edit(hud + "radar.rs", "let mut corner = canvas.instrument(Anchor::BottomLeft);",
+     f"""let mut whole = canvas.instrument(if {PHONE} {{ Anchor::TopLeft }} else {{ Anchor::BottomLeft }});
+    let mut corner = whole.at(Vec2::Y * if {PHONE} {{ 244.0 }} else {{ 0.0 }});""")
+edit(hud + "silhouette/mod.rs", "let mut corner = canvas.instrument(Anchor::BottomLeft);",
+     f"""let phone = {PHONE};
+    let mut whole = canvas.instrument(if phone {{ Anchor::Bottom }} else {{ Anchor::BottomLeft }});
+    let mut moved = whole.at(Vec2::X * if phone {{ -322.0 - LEFT * 0.8 }} else {{ 0.0 }});
+    let mut corner = moved.sized(if phone {{ 0.8 }} else {{ 1.0 }});""")
+edit(hud + "dial.rs", """let mut corner = canvas.instrument(Anchor::BottomRight);
+    let mut pen = corner.at(Vec2::splat(-RADIUS - 10.0));""",
+     f"""let phone = {PHONE};
+    let mut corner = canvas.instrument(if phone {{ Anchor::Bottom }} else {{ Anchor::BottomRight }});
+    let mut moved = corner.at(if phone {{
+        Vec2::new(0.0, -(RADIUS + 10.0) * 0.8)
+    }} else {{
+        Vec2::splat(-RADIUS - 10.0)
+    }});
+    let mut pen = moved.sized(if phone {{ 0.8 }} else {{ 1.0 }});""")
+edit(hud + "weapons.rs", """let mut corner = canvas.instrument(Anchor::BottomRight);
+    let mut pen = corner.at(if minimal {
+        Vec2::new(0.0, -92.0)
+    } else {
+        Vec2::new(RIGHT, 0.0)
+    });""", f"""let phone = {PHONE};
+    let mut corner = canvas.instrument(if phone {{ Anchor::Bottom }} else {{ Anchor::BottomRight }});
+    let mut moved = corner.at(match (phone, minimal) {{
+        (true, _) => Vec2::new(320.0, 0.0),
+        (false, true) => Vec2::new(0.0, -92.0),
+        (false, false) => Vec2::new(RIGHT, 0.0),
+    }});
+    let mut pen = moved.sized(if phone {{ 0.8 }} else {{ 1.0 }});""")
+edit(hud + "status.rs", "let height = -52.0 - canvas.stage.above_plates(width + PITCH);",
+     f"""let height = if {PHONE} {{
+        -245.0
+    }} else {{
+        -52.0 - canvas.stage.above_plates(width + PITCH)
+    }};""")
+
+# A touch player has no letters to press: the key cap shows the sign of the button on the glass.
+hints = hud + "hints.rs"
+edit(hints, "    bindings.hint(control, device)\n", """    #[cfg(target_os = "android")]
+    if device == Device::Pad && crate::android::touching() {
+        match control {
+            Control::Flip => return Some("@F".into()),
+            Control::FirePrimary => return Some("@G".into()),
+            _ => {}
+        }
+    }
+    bindings.hint(control, device)
+""")
+edit(hints, "    pen.text(key, area.center(), KEY, Face::Bold, Align::Center, letter);\n",
+     """    let at = area.center();
+    match key {
+        // The arrow that turns a car over.
+        "@F" => {
+            pen.arc(at, 10.0, 4.0, -60.0, 290.0, None, letter);
+            pen.disc(at + Vec2::new(6.0, -9.0), 4.0, letter);
+        }
+        // The crosshair.
+        "@G" => {
+            pen.arc(at, 9.0, 3.0, 0.0, 360.0, None, letter);
+            pen.line(at - Vec2::X * 14.0, at + Vec2::X * 14.0, 3.0, letter);
+            pen.line(at - Vec2::Y * 14.0, at + Vec2::Y * 14.0, 3.0, letter);
+        }
+        _ => {
+            pen.text(key, at, KEY, Face::Bold, Align::Center, letter);
+        }
+    }
+""")
+
 # Turnip: wgpu takes its entry point from the library that libadrenotools opened.
 meta = json.loads(subprocess.check_output(
     ["cargo", "metadata", "--format-version", "1"], cwd=ROOT))

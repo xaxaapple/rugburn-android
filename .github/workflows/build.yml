@@ -8,9 +8,10 @@ env:
   UPSTREAM: 0081d013a400833c8a012c5fbd32dbb405c3d609
   ADRENOTOOLS: 8fae8ce254dfc1344527e05301e43f37dea2df80
   GAME_RELEASE: "1"
-  CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "4"
+  CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "1"
   CARGO_PROFILE_RELEASE_STRIP: symbols
-  RUSTFLAGS: -C link-arg=-Wl,-z,max-page-size=16384
+  # The oldest chip with an Adreno 830 has Oryon cores; the compiler may use all they know.
+  RUSTFLAGS: -C link-arg=-Wl,-z,max-page-size=16384 -C target-cpu=oryon-1
 
 jobs:
   apk:

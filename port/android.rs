@@ -2,6 +2,7 @@
 #![allow(unsafe_code)]
 
 use crate::input::Grip;
+use bevy::diagnostic::{DiagnosticsStore, FrameTimeDiagnosticsPlugin};
 use bevy::input::gamepad::{
     GamepadConnection, GamepadConnectionEvent, GamepadRumbleRequest, RawGamepadAxisChangedEvent,
     RawGamepadButtonChangedEvent, RawGamepadEvent,
@@ -10,10 +11,12 @@ use bevy::input::keyboard::{Key, KeyboardInput};
 use bevy::input::mouse::{MouseButtonInput, MouseMotion, MouseScrollUnit, MouseWheel};
 use bevy::input::{ButtonState, InputSystems};
 use bevy::prelude::*;
+use bevy::ui::UiScale;
 use bevy::window::{CursorMoved, PrimaryWindow, WindowEvent};
+use render_rt::prelude::RenderSettings;
 use std::ffi::c_void;
 use std::sync::Mutex;
-use std::sync::atomic::{AtomicI32, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicI32, Ordering};
 
 const BUTTONS: [GamepadButton; 17] = [
     GamepadButton::South,
@@ -61,6 +64,33 @@ static QUEUE: Mutex<Vec<Event>> = Mutex::new(Vec::new());
 static SCENE: AtomicI32 = AtomicI32::new(0);
 /// Strength in the upper half (0..=255), milliseconds in the lower.
 static RUMBLE: AtomicI32 = AtomicI32::new(0);
+/// Pictures per second, for the counter on the glass.
+static FPS: AtomicI32 = AtomicI32::new(0);
+/// The last pad that spoke was the one on the glass.
+static TOUCHING: AtomicBool = AtomicBool::new(true);
+
+pub fn touching() -> bool {
+    TOUCHING.load(Ordering::Relaxed)
+}
+
+/// Lines such as "ENTER Select" mean nothing to a thumb.
+fn hide_key_hints(
+    hints: Query<&ChildOf, With<crate::ui::KeyHint>>,
+    mut bars: Query<&mut Node>,
+) {
+    let wanted = if touching() {
+        Display::None
+    } else {
+        Display::Flex
+    };
+    for child in &hints {
+        if let Ok(mut bar) = bars.get_mut(child.parent())
+            && bar.display != wanted
+        {
+            bar.display = wanted;
+        }
+    }
+}
 
 fn push(event: Event) {
     if let Ok(mut queue) = QUEUE.lock() {
@@ -89,6 +119,7 @@ fn feed(
     mut keys: MessageWriter<KeyboardInput>,
     mut all: MessageWriter<WindowEvent>,
     mut windows: Query<(Entity, &mut Window), With<PrimaryWindow>>,
+    ui_scale: Res<UiScale>,
 ) {
     let Ok((window, mut frame)) = windows.single_mut() else {
         return;
@@ -97,6 +128,7 @@ fn feed(
     for event in events {
         match event {
             Event::Pad { pad, buttons, axes, triggers } => {
+                TOUCHING.store(pad == 0, Ordering::Relaxed);
                 let entity = match pads.entity[pad] {
                     Some(entity) => entity,
                     None => {
@@ -144,7 +176,10 @@ fn feed(
             }
             Event::Pointer(at) => {
                 let position = at / frame.scale_factor();
-                frame.set_physical_cursor_position(Some(at.as_dvec2()));
+                // Unmarked, or winit tries to warp a mouse that Android does not have.
+                frame
+                    .bypass_change_detection()
+                    .set_physical_cursor_position(Some(at.as_dvec2()));
                 let event = CursorMoved { window, position, delta: None };
                 moved.write(event.clone());
                 all.write(WindowEvent::CursorMoved(event));
@@ -158,11 +193,13 @@ fn feed(
                 clicks.write(event);
                 all.write(WindowEvent::MouseButtonInput(event));
             }
-            Event::Scroll(lines) => {
+            Event::Scroll(pixels) => {
                 let event = MouseWheel {
                     unit: MouseScrollUnit::Pixel,
                     x: 0.0,
-                    y: lines,
+                    // The list moves in the units of the interface; the finger in those of
+                    // the glass.
+                    y: pixels / (frame.scale_factor() * ui_scale.0),
                     window,
                     phase: bevy::input::touch::TouchPhase::Moved,
                 };
@@ -226,7 +263,56 @@ fn tell(grip: Res<Grip>, mut rumbles: MessageReader<GamepadRumbleRequest>) {
     }
 }
 
+/// The counter, and every ten seconds a line in the log that says where the time goes.
+fn measure(
+    time: Res<Time<Real>>,
+    diagnostics: Res<DiagnosticsStore>,
+    settings: Res<RenderSettings>,
+    cameras: Query<&Camera, With<Camera3d>>,
+    mut since: Local<f32>,
+) {
+    let fps = diagnostics
+        .get(&FrameTimeDiagnosticsPlugin::FPS)
+        .and_then(|d| d.smoothed())
+        .unwrap_or(0.0);
+    FPS.store(fps.round() as i32, Ordering::Relaxed);
+    *since += time.delta_secs();
+    if *since < 10.0 {
+        return;
+    }
+    *since = 0.0;
+    let mut spent: Vec<(&str, f64)> = diagnostics
+        .iter()
+        .filter(|d| {
+            let path = d.path().as_str();
+            path.starts_with("render/")
+                && (path.ends_with("/elapsed_gpu") || path.ends_with("/elapsed_cpu"))
+        })
+        .filter_map(|d| Some((d.path().as_str(), d.average()?)))
+        .collect();
+    spent.sort_by(|a, b| b.1.total_cmp(&a.1));
+    spent.truncate(14);
+    let spent: Vec<String> = spent
+        .iter()
+        .map(|(path, ms)| format!("{} {ms:.1}", path.trim_start_matches("render/")))
+        .collect();
+    info!(
+        "perf: {fps:.1} fps, screen {:?}, lines {}, scale {}, rays {}; ms: {}",
+        cameras.iter().find_map(Camera::physical_viewport_size),
+        settings.resolution,
+        settings.render_scale,
+        settings.rt.label(),
+        spent.join(", ")
+    );
+}
+
 pub fn plugin(app: &mut App) {
+    // The game never adds this itself, and without it there are no pictures per second to show.
+    if !app.is_plugin_added::<FrameTimeDiagnosticsPlugin>() {
+        app.add_plugins(FrameTimeDiagnosticsPlugin::default());
+    }
+    app.add_plugins(crate::i18n::plugin);
+    app.add_systems(Update, (measure, hide_key_hints));
     app.add_systems(PreUpdate, feed.before(InputSystems))
         .add_systems(Last, tell);
 }
@@ -317,6 +403,14 @@ pub extern "system" fn Java_dev_rugburn_android_Bridge_scene(
     _class: *mut c_void,
 ) -> i32 {
     SCENE.load(Ordering::Relaxed)
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_dev_rugburn_android_Bridge_fps(
+    _env: *mut c_void,
+    _class: *mut c_void,
+) -> i32 {
+    FPS.load(Ordering::Relaxed)
 }
 
 #[unsafe(no_mangle)]

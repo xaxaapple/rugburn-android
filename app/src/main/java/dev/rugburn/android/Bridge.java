@@ -9,6 +9,7 @@ final class Bridge {
     static native void scroll(float pixels);
     static native void key(int code);
     static native int scene();
+    static native int fps();
     static native int rumble();
 
     /** Opens the Android Vulkan loader with a custom driver behind it. Returns 0 if that fails. */

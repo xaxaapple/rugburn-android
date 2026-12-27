@@ -1,0 +1,959 @@
+# english~russian. {} is any text, {#} a number. A line in capitals on screen comes out in capitals.
+1:64 SCALE~МАСШТАБ 1:64
+Ramming~Таран
+Crushing~Давление
+Fire~Огонь
+The Room~Комната
+Gravity~Гравитация
+Slick Rubber~Гладкая резина
+Spiked Foam~Шипованный поролон
+Tank Treads~Гусеницы
+Hover Pads~Воздушная подушка
+Nail Gatling~Гвоздевой гатлинг
+HE Cannon~Фугасная пушка
+Rail-Coil Zapper~Рельсовый разрядник
+Torch~Горелка
+Sawblade Launcher~Дискомёт
+Homing Micro-Missiles~Самонаводящиеся ракеты
+Proximity Cap-Mines~Пистонные мины
+Glue Dispenser~Разлив клея
+Oil Dispenser~Разлив масла
+EMP Static Shock~ЭМИ-разряд
+Ramming Plow~Таранный отвал
+Sentry Trailer~Прицеп-турель
+High-RPM Brushless~Оборотистый бесщёточный
+Twin-Motor Torque~Два мотора, тяга
+Nitro Capacitor~Нитроконденсатор
+These wheels do not fit this shell~Эти колёса не подходят к кузову
+This item needs a trailer hitch~Этому предмету нужен фаркоп
+Over the weight limit~Перевес
+The battery cannot power all of this~Батарея всё это не потянет
+It would cook itself~Перегреется и сгорит
+Longest Nap~Самый долгий сон
+Most Carpet Eaten~Наелся ковра
+Frequent Flyer~Часто летает
+Gravity Inspector~Инспектор гравитации
+Welcome Mat~Коврик у двери
+Always the Bridesmaid~Вечно на подхвате
+Interior Decorator~Дизайнер интерьера
+Steady Hands~Твёрдая рука
+Crash Test Dummy~Краш-тест манекен
+Missed the Point~Не понял суть
+Here for the Scenery~Приехал посмотреть
+Flat-Pack Specialist~Сборщик плоской мебели
+Personal Space Issues~Нарушитель личного пространства
+School Zone Offender~Лихач у школы
+Finders Keepers~Что нашёл, то моё
+The Scenic Route~Живописным маршрутом
+Turtle Impression~Изображал черепаху
+It Got Personal~Это личное
+Team Player, Allegedly~Командный игрок. Якобы
+Do Not Disturb~Не беспокоить
+Loitering With Intent~Топтался с умыслом
+Smoke Alarm Tester~Проверял пожарную сигнализацию
+Never Tidies Up~Никогда не убирает
+Mint in Box~Как из коробки
+Long Way to Nowhere~Долгий путь в никуда
+Late for Dinner~Опоздал к ужину
+{#} seconds without turning a wheel.~Секунд без единого оборота колёс: {}.
+{#} scale kilometres of shag. None of it vacuumed.~Километров по ворсу в масштабе: {}. Всё без пылесоса.
+{#} seconds in the air. The landings are under review.~Секунд в воздухе: {}. Посадки разбирает комиссия.
+Fell {#} times. The floor was there every time.~Падений: {}. Пол каждый раз был на месте.
+{#} cars used up. The warranty is void.~Израсходовано машин: {}. Гарантия аннулирована.
+{#} assists, {}. Somebody else always caught the bouquet.~Помощь: {}, {}. Букет всегда ловил кто-то другой.
+{#} % on target. The wallpaper took the rest.~В цель {} %. Остальное досталось обоям.
+{#} % on target. Nobody asks about the others.~В цель {} %. Про остальное никто не спрашивает.
+Took {#} damage and learned nothing from it.~Получено урона: {}. Выводы не сделаны.
+{#} wrecks, {#} seconds in the zone. The zone was the other thing.~Подбито: {}, в зоне секунд: {}. А надо было про зону.
+{#} damage dealt all match. Lovely room, though.~Урона за матч: {}. Зато комната красивая.
+{#} opponents now fit in an envelope.~Соперников, влезающих теперь в конверт: {}.
+{#} wrecks by bumper. Shooting felt impersonal.~Бампером подбито: {}. Стрелять как-то бездушно.
+{#} wrecks by fire. The alarm has no batteries.~Сожжено: {}. В сигнализации нет батареек.
+{#} wrecks with things left lying on the floor.~Подбито брошенными на полу вещами: {}.
+{#} scale km/h, indoors.~{} км/ч в масштабе. В помещении.
+{#} pickups. Left a receipt for none.~Подобрано предметов: {}. Чеков не оставлено.
+{#} seconds the wrong way. Good views, though.~Секунд не в ту сторону: {}. Зато какие виды.
+{#} seconds on the roof, wheels turning.~Секунд на крыше с крутящимися колёсами: {}.
+Wrecked {} {#} times. They should talk.~{}: подбит вами раз — {}. Вам пора поговорить.
+{#} wrecked. They wore the right colour and the wrong face.~Подбито своих: {}. Цвет тот, а лицо не то.
+team mate~союзник
+{#} wrecks without stopping for repairs.~Подбито без ремонта: {}.
+{#} seconds in the zone. Should be paying rent.~Секунд в зоне: {}. Пора платить аренду.
+Never wrecked. Worth more with the original box.~Ни разу не подбит. С коробкой стоил бы дороже.
+{#} scale kilometres and {} to show for it.~Километров в масштабе: {}, а в итоге {}.
+One lap in {#} seconds. Dinner was getting cold.~Круг за {} с. Ужин остывал.
+no wrecks~ни одной победы
+1 wreck~1 подбитый
+{#} wrecks~подбито: {}
+no assists~без помощи
+1 assist~1 помощь
+{#} assists~помощь: {}
+Deathmatch~Каждый сам за себя
+Team Demolition~Командный разгром
+King of the Dresser~Царь комода
+Race-to-Kill~Гонка на выбывание
+Wrecks~Подбито
+Seconds~Секунды
+Most wrecks wins. A tie at the buzzer goes to sudden death.~Побеждает тот, кто подбил больше всех. Ничья — до первой крови.
+Two teams, one score. Every wreck counts double in the last minute.~Две команды, общий счёт. В последнюю минуту очки удваиваются.
+Hold the moving zone alone to score. Contested ground scores nothing.~Держите движущуюся зону в одиночку. Спорная зона очков не даёт.
+First across the line wins. Weapons unlock after 8 seconds, a wreck refuels your boost.~Побеждает первый на финише. Оружие с 8-й секунды, подбитый соперник заправляет ускорение.
+Rookie~Новичок
+Regular~Обычные
+Veteran~Ветеран
+Nightmare~Кошмар
+Lint Trap~Пылесборник
+Corporal Crumb~Капрал Крошка
+Sock Thief~Вор носков
+Dustbin~Мусорка
+Gumdrop~Мармеладка
+Sir Spinout~Сэр Занос
+Shoelace~Шнурок
+Nap Time~Тихий час
+Loose Tooth~Молочный зуб
+Pocket Change~Мелочь
+Juice Box~Сокер
+Static Hair~Торчок
+Bedhead~Лохматый
+Paperclip~Скрепка
+Glow Stick~Светяшка
+Marble Mouth~Каша во рту
+Crayon Wrangler~Укротитель мелков
+Night Light~Ночник
+Bunk Mate~Сосед по койке
+Wobbly Tooth~Шаткий зуб
+Cereal Box~Коробка хлопьев
+Spill Kit~Тряпка
+Puddle Jumper~Лужепрыг
+Detention~Оставлен после уроков
+Bad Haircut~Кривая чёлка
+Sticky Note~Стикер
+Pillow Fort~Крепость из подушек
+Lost Sock~Потерянный носок
+Snack Attack~Жор
+Bean Bag~Кресло-мешок
+Night Owl~Полуночник
+Dust Bunny~Пыльный заяц
+Stubbed Toe~Мизинец
+Carpet Crawler~Ковроход
+Crumb Trail~Хлебные крошки
+Wet Floor~Мокрый пол
+Hand Me Down~Обноски
+Spare Key~Запасной ключ
+Grape Soda~Виноградная газировка
+Cold Pizza~Холодная пицца
+Sleepover~Ночёвка
+Growth Spurt~Вымахал
+Bedtime Story~Сказка на ночь
+Thumb War~Бой пальцев
+Pinky Swear~Клятва на мизинцах
+Time Out~В углу
+Grounded~Под домашним арестом
+Recess~Перемена
+Hall Pass~Пропуск
+Pop Quiz~Внезапная контрольная
+Gold Star~Пятёрка
+Show And Tell~Покажи и расскажи
+Lunch Money~Деньги на обед
+Hide And Seek~Прятки
+Training Wheels~Доп. колёсики
+Ice Pop~Фруктовый лёд
+Packing Peanut~Пенопласт
+Rubber Duck~Резиновая утка
+Scraped Knee~Разбитая коленка
+Small Fry~Мелюзга
+Tin Whistle~Свистулька
+Jelly Bean~Драже
+Piggy Bank~Копилка
+Toy Chest~Ящик игрушек
+Remote Control~Пульт
+Mix Tape~Сборник
+Flip Flop~Шлёпанец
+Sidewalk Chalk~Мелок
+Slow Cooker~Мультиварка
+Cardboard Box~Картонка
+Leftovers~Объедки
+Report Card~Дневник
+Bot {#}~Бот {}
+Player~Игрок
+Team Marmalade~Команда «Мармелад»
+Team Blueberry~Команда «Черника»
+Marmalade~Мармелад
+Blueberry~Черника
+Micro-Buggy~Микробагги
+Die-Cast Muscle~Литой маслкар
+Monster Crawler~Монстр-краулер
+Big Rig~Фура
+Mini-Tank~Мини-танк
+Utility Loader~Погрузчик
+Dustmite~Клещ
+Tube-frame dune buggy the size of a thumb. In, out, gone.~Трубчатый багги с большой палец. Влетел, вылетел, исчез.
+Zipline~Молния
+RC stunt car. Exposed shocks, big wing, no fear of ceilings.~Трюковая RC-машинка. Открытые амортизаторы, большое крыло, не боится потолков.
+Brickhouse~Кирпич
+Die-cast muscle coupe. Long hood, loud paint, louder exhaust.~Литое купе. Длинный капот, яркая краска и громкий выхлоп.
+Nightshift~Ночная смена
+Street tuner. Wide kit, tall wing, lives sideways.~Уличный тюнинг. Широкий обвес, высокое крыло, живёт боком.
+Big Gulch~Громила
+Monster pickup. Parks on top of the competition.~Монстр-пикап. Паркуется прямо на соперниках.
+Ridgeback~Хребет
+Rock crawler. Four-wheel steer, axles that bend like elbows.~Краулер. Все колёса рулят, мосты гнутся как локти.
+Longhaul~Дальнобой
+Long-nose hauler. Brakes are a rumour.~Капотный тягач. Тормоза — это слухи.
+Slabside~Стенка
+Cab-over hauler. A wall with an engine behind it.~Бескапотный тягач. Стена с мотором позади.
+Thimble~Напёрсток
+Mini-tank. Small for a tank. Still a tank.~Мини-танк. Маленький для танка. Но танк.
+Bulwark~Бастион
+Tracked behemoth. Where it stops, the line is.~Гусеничный гигант. Где встал, там и линия фронта.
+Forkful~Вилка
+Forklift on roller wheels. Rearranges the room, then you.~Вилочный погрузчик на роликах. Переставит комнату, потом вас.
+Skiff~Ялик
+Hover-skimmer with a grapple claw. Puddles are just scenery.~Глиссер с клешнёй. Лужи для него — пейзаж.
+Not while the others are waiting~Не сейчас: остальные ждут
+{}, {#} of {#}~{}, {} из {}
+Striking a match~Готовим матч
+Unfolding the rug~Расстилаем ковёр
+Moving in the furniture~Заносим мебель
+Unpacking the cars~Распаковываем машинки
+Loading the launchers~Заряжаем пушки
+Filling the parts bins~Раскладываем детали
+Mixing the paint~Мешаем краску
+Letting the sun in~Впускаем солнце
+Tuning the engines~Настраиваем моторы
+Polishing the floor~Натираем пол
+Winding up the engines~Заводим моторы
+The room is being made. This happens once and can take a few minutes.~Комната создаётся. Это нужно один раз и может занять несколько минут.
+WEIGHT~ВЕС
+What the shell can carry. Lighter cars pull away faster~Сколько выдержит кузов. Лёгкие машины быстрее разгоняются
+POWER~ПИТАНИЕ
+What the battery can feed. Spare power refills boost sooner~Что потянет батарея. Запас быстрее восполняет ускорение
+HEAT~НАГРЕВ
+What the shell can shed. Spare room cools the weapons faster~Что отведёт кузов. Запас быстрее охлаждает оружие
+of {#}~из {}
+{}, {#} g on the kitchen scale~{}, {} г на кухонных весах
+too heavy~перевес
+power short~мало питания
+too hot~перегрев
+Top speed~Скорость
+Acceleration~Разгон
+Boost~Ускорение
+Grip, wood~На дереве
+Grip, rug~На ковре
+Grip, track~На трассе
+Firepower~Урон
+Stays cool~Охлаждение
+Armor~Броня
+Scale speed on a wooden floor, without boost~Скорость в масштабе по деревянному полу без ускорения
+Push from a standstill~Рывок с места
+Speed gained from one full tank~Прибавка скорости с полного бака
+Cornering and braking on floorboards, desk and dresser~Повороты и тормоза на досках, столе и комоде
+Cornering and braking on carpet and bedding~Повороты и тормоза на ковре и постели
+Cornering and braking on the plastic stunt track~Повороты и тормоза на пластиковой трассе
+Damage per second of the main weapon while it fires~Урон основного оружия в секунду
+Seconds of full throttle and full fire before it overheats~Секунды полного газа и огня до перегрева
+Damage it takes from all sides before it is a wreck~Сколько урона выдержит со всех сторон
+Damage it does by driving into somebody~Урон при таране
+{#} km/h~{} км/ч
+{#} /s~{} /с
+for ever~вечно
+{#} s~{} с
+{#} HP~{} ед.
+{#} cm~{} см
+{#} ms~{} мс
+Small, quick to turn and hard to hit~Маленький, юркий, в него трудно попасть
+Anything heavy can drive over it~Всё тяжёлое может его переехать
+Slides on the handbrake, has no weakness~Дрифтует на ручнике, без слабых мест
+Has no real speciality either~Но и сильных сторон нет
+Climbs over books and over buggies~Перелезает через книги и багги
+High centre of gravity, big target~Высокий центр тяжести, крупная мишень
+Unstoppable in a straight line~По прямой не остановить
+Turns like a wardrobe~Поворачивает как шкаф
+Turns on the spot and takes a beating~Крутится на месте и держит удар
+Everybody arrives before it does~Все приезжают раньше него
+Drives sideways, lifts and throws things~Ездит боком, поднимает и швыряет
+Built for work, not for speed~Создан для работы, а не для скорости
+Cannot be popped~Не прокалывается
+Nails and blades can pop them~Гвозди и лезвия их прокалывают
+Holds the rug as well as the floor~Держит ковёр не хуже пола
+Loses {} of its grip on the rug~На ковре теряет {} сцепления
+The rug drags it down~Вязнет в ковре
+Glides a little wide in every corner~Слегка выносит в каждом повороте
+Rolls heavily on any floor~Тяжело катится по любому полу
+Puddles do nothing to it~Лужи ему не страшны
+Hopeless in oil~Беспомощен в масле
+Hits the moment you fire~Попадает мгновенно
+{} chance per hit to pop a tyre~Шанс проколоть шину за попадание: {}
+Takes {#} s to spin up~Раскручивается {} с
+Scatters more the longer it runs~Чем дольше стреляет, тем больше разброс
+Blast reaches {#} cm, near misses count~Взрыв на {} см, близкий промах тоже засчитан
+{#} s between shells: a miss hurts~{} с между выстрелами: промах обиден
+Flat and hard shot from a tank turret~Настильный мощный выстрел из башни
+Lobbed on a light shell: aim ahead~С лёгкого кузова летит навесом: берите упреждение
+The shell takes its time: aim ahead~Снаряд не спешит: берите упреждение
+Reaches {#} cm in no time at all~Достаёт на {} см мгновенно
+Goes through toys, arcs to a second car~Пробивает игрушки и перескакивает на вторую машину
+{#} s to charge a full shot~Полный заряд за {} с
+One shot is {} of the heat limit~Выстрел даёт {} предела нагрева
+Keeps burning {#} s after you stop~Горит ещё {} с после отпускания
+Sets oil puddles on fire~Поджигает лужи масла
+Reaches only {#} cm~Достаёт лишь на {} см
+Bounces up to {#} times, also around corners~Рикошетит до {} раз, даже за угол
+{} chance to cut a tyre~Шанс порезать шину: {}
+Needs {#} s to cross its range~Пролетает дистанцию за {} с
+Kicks this car back at {#} km/h~Отдача отбрасывает на {} км/ч
+Locks on in {#} s, then steers itself~Захват за {} с, дальше наводится сама
+{#} missiles, {#} damage each~Ракет: {}, урон каждой: {}
+Loses you behind furniture~Теряет цель за мебелью
+{#} mines that wait {#} s for a guest~Мин: {}, ждут гостя {} с
+Makes no heat~Не греется
+Needs {#} s before it goes off~Взводится {} с
+Only for people who follow you~Для тех, кто едет следом
+Holds everybody up for {#} s~Задерживает всех на {} с
+Can be thrown ahead or dropped behind~Можно бросить вперёд или сзади
+Does no damage at all~Урона не наносит
+No grip for anybody for {#} s~Никакого сцепления {} с
+Burns when somebody lights it~Горит, если поджечь
+Your own wheels slip on it too~Ваши колёса тоже скользят
+Switches cars off for up to {#} s~Выключает машины до {} с
+Reaches {#} cm in every direction~Бьёт на {} см во все стороны
+{#} s between two shocks~{} с между разрядами
+Each one is {} of the heat limit~Каждый даёт {} предела нагрева
+Takes {} less from the front~Спереди получает на {} меньше
+Never runs out~Не заканчивается
+Does nothing to anybody far away~Вдали никому не вредит
+A gun that guards {#} cm for {#} s~Турель стережёт {} см в течение {} с
+{#} s until the next trailer~До следующего прицепа {} с
+{#} damage and it is scrap~После {} урона — металлолом
+Pushes anything out of the way~Расталкивает всё с дороги
+{#} s of nitro in the tank~Нитро в баке: {} с
+Full throttle eats {} of the cooling~Полный газ съедает {} охлаждения
+Runs cool~Не греется
+Shell~Кузов
+Wheels~Колёса
+Weapon~Оружие
+Gadget~Гаджет
+Core~Мотор
+Paint~Покраска
+Saves~Сборки
+Fire engine~Пожарная машина
+Track orange~Трассовый оранжевый
+School bus~Школьный автобус
+Highlighter~Маркер
+Tree frog~Квакша
+Pine needle~Хвоя
+Swimming pool~Бассейн
+Summer sky~Летнее небо
+Blueprint~Чертёж
+Bubble gum~Жвачка
+Salmon~Лосось
+Peach fuzz~Персик
+Butter~Масло
+Mint chip~Мята с крошкой
+Duck egg~Утиное яйцо
+Lavender~Лаванда
+Sandpit~Песочница
+Olive drab~Хаки
+Rusty nail~Ржавый гвоздь
+Correction fluid~Корректор
+Tin foil~Фольга
+Champagne~Шампанское
+Old penny~Старая монета
+Gunmetal~Оружейная сталь
+Pencil lead~Грифель
+Midnight snack~Ночной перекус
+Jam jar~Банка варенья
+Deep end~Глубокий конец
+Racing green~Гоночный зелёный
+Gloss~Глянец
+Fresh from the box~Только из коробки
+Metal~Металлик
+Fat metal flakes under a deep clear coat~Крупные блёстки под толстым лаком
+Satin~Сатин
+Smooth, but it does not shout~Гладко, но не кричит
+Chalk~Мел
+Dead flat, like a blackboard~Совсем матовый, как школьная доска
+Barn~Из сарая
+Forty years under a tarp~Сорок лет под брезентом
+Metallic~Металлик
+Metal flakes in the base coat~Блёстки в базовой краске
+From chalk to mirror~От мела до зеркала
+Clear coat~Лак
+The thick shine on top~Толстый блеск сверху
+Wear~Износ
+Scratches, chipped edges and dust~Царапины, сколы и пыль
+Hex~Hex
+Surprise me~Удиви меня
+Rolls a whole new paint job~Случайная новая покраска
+Factory~Заводская
+Back to the paint this shell came in~Вернуть заводскую покраску
+Base~Основа
+Most of the body~Большая часть кузова
+Accent~Акцент
+Stripes, trim and other second colours~Полосы, отделка и второй цвет
+Sticker~Наклейка
+The sticker chosen on the right~Наклейка, выбранная справа
+No stripes~Без полос
+Rally stripes~Раллийные полосы
+One fat stripe~Одна широкая
+Side wedge~Боковой клин
+Hazard chevrons~Шевроны
+Flames~Пламя
+Two-tone~Два тона
+Checkered tail~Клетчатый хвост
+None~Нет
+Number~Номер
+Bolt~Молния
+Skull~Череп
+Star~Звезда
+Crown~Корона
+Paw~Лапа
+Cherry~Вишня
+Eye~Глаз
+Wrench~Ключ
+Dice~Кости
+Rocket~Ракета
+Sides~Бока
+Top~Верх
+Front~Перед
+Rear~Зад
+Stripes~Полосы
+Stickers~Наклейки
+Size~Размер
+Turn~Поворот
+Up to four stickers, each with its own place~До четырёх наклеек, у каждой своё место
+Sticks to wood like gum. The rug sticks back.~Липнет к дереву как жвачка. Ковёр липнет в ответ.
+Eats carpet. Climbs books it never read.~Ест ковёр. Лезет по книгам, которых не читал.
+Cannot be popped. Cannot be hurried either.~Не прокалываются. И не торопятся.
+No grip, no problem. Puddles wave back.~Нет сцепления — нет проблем. Лужи машут вслед.
+Quantity is a quality.~Количество — тоже качество.
+Knocks first. Then comes in anyway.~Сначала стучит. Потом всё равно входит.
+Charge. Hold breath. Delete.~Заряди. Задержи дыхание. Удали.
+Friendly up close. That is the problem.~Дружелюбна вблизи. В этом и проблема.
+Bounces off walls and off good advice.~Отскакивает от стен и от добрых советов.
+Four small friends who know where you parked.~Четыре маленьких друга, знающих, где вы припарковались.
+A surprise party in a bottle cap.~Сюрприз в крышке от бутылки.
+White glue, black humour.~Белый клей, чёрный юмор.
+Turns a corner into a suggestion.~Превращает поворот в пожелание.
+Rub on carpet. Touch friend.~Потри о ковёр. Коснись друга.
+For people who find aiming tiresome.~Для тех, кого утомляет прицеливаться.
+Unhitch it. It holds the grudge for you.~Отцепите — он будет злиться за вас.
+Screams off the line, then keeps screaming.~Визжит со старта и не перестаёт.
+Slow to anger. Moves furniture.~Долго заводится. Двигает мебель.
+An ordinary motor with one very bad habit.~Обычный мотор с одной очень вредной привычкой.
+Hover shells only~Только для парящих кузовов
+This shell floats~Этот кузов парит
+Roller hubs only~Только роликовые ступицы
+Runs on its own tracks~Ездит на своих гусеницах
+Does not fit~Не подходит
+Needs a trailer hitch~Нужен фаркоп
+Files are switched off in this run~Файлы отключены в этом запуске
+Put build files into {}~Положите файлы сборок в {}
+Import a build~Импорт сборки
+From {}~Из {}
+{} is on the turntable~{} на подиуме
+Name of this build~Название сборки
+Let the dice name it~Придумать название
+Save~Сохранить
+Puts this build on your shelf~Ставит сборку на вашу полку
+Save as new~Сохранить копию
+Keeps the old one and adds this one~Старая останется, добавится эта
+Copy code~Копировать код
+A short text with the whole build in it, for a chat or a mail~Короткий текст со всей сборкой — для чата или письма
+Paste code~Вставить код
+Puts a copied code or file text on the turntable~Ставит на подиум сборку из скопированного кода
+Export file~Экспорт
+Writes a JSON file into the share folder~Записывает JSON в общую папку
+Import file~Импорт
+Shows what is in the share folder. Dropping a file on the window works too~Показывает файлы общей папки
+{} is on your shelf~{} теперь на полке
+Copied. Paste it wherever you like~Скопировано. Вставляйте куда угодно
+The clipboard is not available~Буфер обмена недоступен
+There is nothing to paste~Вставлять нечего
+Written to {}~Записано в {}
+{}: this build cannot leave the garage~{}: с такой сборкой из гаража не выехать
+On your shelf as {}~На полке как «{}»
+Changed since {} was saved~Изменено после сохранения «{}»
+Not on your shelf yet~Ещё не на полке
+Your shelf~Ваша полка
+Nothing here yet. Save this build and it stays, whatever you do to the car next.~Пока пусто. Сохраните сборку, и она останется, что бы вы потом ни меняли.
+Straight from the box~Прямо из коробки
+This file is damaged~Файл повреждён
+Take it off the shelf for good~Убрать с полки навсегда
+Delete {}?~Удалить «{}»?
+It comes off the shelf for good. The car on the turntable stays as it is.~Сборка исчезнет с полки. Машина на подиуме останется.
+Delete~Удалить
+GARAGE~ГАРАЖ
+Take back the last change~Отменить
+Do it again after all~Повторить
+Test drive~Тест-драйв
+Alone in the room with this car~Одному в комнате на этой машине
+Done~Готово
+Choose~Выбрать
+Turn the car~Крутить машину
+Load~Загрузить
+Fit~Поставить
+{}: swap something~{}: замените что-нибудь
+That is not a garage code. Codes start with RR64-~Это не код гаража. Коды начинаются с RR64-
+This code is cut off~Код обрезан
+That code is far too long~Код слишком длинный
+This code is damaged: a character is missing or wrong~Код повреждён: потерян или неверен символ
+This code comes from another version of the game~Код от другой версии игры
+DOUBLE WRECK~ДВОЙНОЙ УДАР
+HAT TRICK~ХЕТ-ТРИК
+TOY BREAKER~ЛОМАТЕЛЬ ИГРУШЕК
+RAMPAGE~БУЙСТВО
+UNSTOPPABLE~НЕ ОСТАНОВИТЬ
+NIGHTMARE~КОШМАР
+MONSTER UNDER THE BED~МОНСТР ПОД КРОВАТЬЮ
+NEW SPOT~НОВОЕ МЕСТО
+FIRST WRECK~ПЕРВАЯ КРОВЬ
+{}: {#} IN A ROW~{}: {} ПОДРЯД
+{} STOPS {} AT {#}~{} ПРЕРЫВАЕТ СЕРИЮ: {}, {}
+{} IS OUT AT {#}~{} ВЫБЫЛ НА СЕРИИ {}
+STREAK OVER~СЕРИЯ ПРЕРВАНА
+YOU TAKE THE LEAD~ВЫ ЛИДИРУЕТЕ
+NEW LEADER~НОВЫЙ ЛИДЕР
+{} LEADS~ЛИДЕР: {}
+THE ZONE MOVES~ЗОНА ПЕРЕЕЗЖАЕТ
+NEXT: {}~ДАЛЬШЕ: {}
+THE NEW ZONE~НОВАЯ ЗОНА
+ZONE TAKEN~ЗОНА ЗАХВАЧЕНА
+THE ZONE IS YOURS~ЗОНА ВАША
+BEST LAP {}~ЛУЧШИЙ КРУГ {}
+LAP {#}~КРУГ {}
+FINAL LAP~ПОСЛЕДНИЙ КРУГ
+FASTEST LAP~БЫСТРЕЙШИЙ КРУГ
+WRECKS COUNT DOUBLE~ОЧКИ УДВОЕНЫ
+ONE MINUTE LEFT~ОСТАЛАСЬ МИНУТА
+SUDDEN DEATH~ДО ПЕРВОЙ КРОВИ
+THE NEXT LEAD WINS~КТО ВЫРВЕТСЯ, ТОТ ПОБЕДИЛ
+YOU ARE {}~ВЫ {}
+FINISHED~ФИНИШ
+{#} SECONDS TO GET HOME~{} С, ЧТОБЫ ДОЕХАТЬ
+{} WINS~ПОБЕДА: {}
+VICTORY~ПОБЕДА
+DEFEAT~ПОРАЖЕНИЕ
+MATCH OVER~МАТЧ ОКОНЧЕН
+FIRST ACROSS THE LINE~ПЕРВЫМ НА ФИНИШЕ
+KING OF THE DRESSER~ЦАРЬ КОМОДА
+TOUGHEST TOY IN THE ROOM~САМАЯ КРЕПКАЯ ИГРУШКА
+NOBODY WINS~НИКТО НЕ ПОБЕДИЛ
+GO!~СТАРТ!
+WRECKED~ПОДБИТ
+WRECKED {}~ПОДБИТ: {}
+WEAPONS IN {#}~ОРУЖИЕ ЧЕРЕЗ {}
+HOT~ГОРЯЧО
+LOCKED~ЗАКРЫТО
+takes over a seat~вступает в игру
+UNTIL NOBODY HITS YOU~ПОКА ВАС БЬЮТ
+BACK ON THE WHEELS~НА КОЛЁСА
+BACK ON THE ROAD~НА ДОРОГУ
+HOLD~ДЕРЖИТЕ
+WATCHING~СМОТРИМ
+NEXT~ДАЛЬШЕ
+DOUBLE POINTS~ДВОЙНЫЕ ОЧКИ
+YOUR TEAM~ВАША КОМАНДА
+LAP {#}/{#}~КРУГ {}/{}
+BEST {}~ЛУЧШИЙ {}
+WRONG WAY~НЕ ТУДА
+WRECKED BY~ВАС ПОДБИЛ
+All by yourself~Сами себя
+{}, {#} % left~{}, осталось {} %
+Somebody~Кто-то
+Driver {#}~Водитель {}
+Assists~Помощь
+Streak~Серия
+Best lap~Лучший круг
+Lap~Круг
+Time~Время
+{#} laps~кругов: {}
+Best score at the buzzer~Лучший счёт к сирене
+First to {#} seconds~До {} секунд
+First to {#} wrecks~До {} подбитых
+Turret~Башня
+Antenna~Антенна
+SHIELD~ЩИТ
+NEW CAR~НОВАЯ
+CHARGED~ЗАРЯД
+NO POWER~НЕТ ТОКА
+ON FIRE~ГОРИТ
+STUCK~ПРИЛИП
+SLIPPERY~СКОЛЬЗКО
+FLAT TYRE~ПРОКОЛ
+SQUASHED~СПЛЮЩЕН
+MISSILE!~РАКЕТА!
+LOCKED ON~ЗАХВАТ
+TOO HOT~ПЕРЕГРЕВ
+EMPTY~ПУСТО
+1 % low {#} fps~1 % мин. {} fps
+Graphics card~Видеочип
+Lighting~Освещение
+Resolution~Разрешение
+Triangles, draw calls~Треугольники, вызовы
+Meshes after culling~Меши после отсечения
+{#} of {#}~{} из {}
+Graphics memory~Видеопамять
+{#} GB~{} ГБ
+Processor~Процессор
+Simulation~Симуляция
+{#} ms, physics {#}~{} мс, физика {}
+Instruments~Приборы
+Network~Сеть
+{#} ms, {#} rollbacks/s~{} мс, откатов/с: {}
+Graphics~Графика
+Accelerate~Газ
+Brake and reverse~Тормоз и задний ход
+Steer left~Влево
+Steer right~Вправо
+Strafe left~Боком влево
+Strafe right~Боком вправо
+Main weapon~Основное оружие
+Tactical item~Предмет
+Handbrake~Ручник
+Special move~Особый приём
+Back on the wheels~Встать на колёса
+Look back~Взгляд назад
+Headlights~Фары
+Scoreboard~Таблица
+Performance overlay~Показатели
+Free camera~Свободная камера
+Driving~Вождение
+Fighting~Бой
+View~Обзор
+Left mouse~ЛКМ
+Right mouse~ПКМ
+Middle mouse~СКМ
+Mouse back~Мышь: назад
+Mouse forward~Мышь: вперёд
+Mouse {#}~Мышь {}
+Wheel up~Колесо вверх
+Wheel down~Колесо вниз
+Space~Пробел
+Left Shift~Левый Shift
+Right Shift~Правый Shift
+Left Ctrl~Левый Ctrl
+Right Ctrl~Правый Ctrl
+Left Alt~Левый Alt
+Right Alt~Правый Alt
+Up~Вверх
+Down~Вниз
+Left~Влево
+Right~Вправо
+Menu~Меню
+Left stick click~Нажатие левого стика
+Right stick click~Нажатие правого стика
+D-pad up~Крестовина вверх
+D-pad down~Крестовина вниз
+D-pad left~Крестовина влево
+D-pad right~Крестовина вправо
+Left stick~Левый стик
+Main menu~Главное меню
+Move~Выбор
+Select~ОК
+Play~Играть
+Multiplayer~По сети
+Garage~Гараж
+Settings~Настройки
+Quit~Выход
+Leave the bedroom?~Выйти из спальни?
+The cars stay where they are.~Машинки останутся на месте.
+MULTIPLAYER~ПО СЕТИ
+Your name~Ваше имя
+Join a friend~Зайти к другу
+Type the address your friend sees in their lobby.~Введите адрес, который друг видит в своём лобби.
+Join~Войти
+Open a room~Открыть комнату
+The game runs on this computer, on UDP port {#}.~Игра идёт на этом телефоне, UDP-порт {}.
+Host~Создать
+Back~Назад
+Type an address first~Сначала введите адрес
+The line broke~Связь прервалась
+Trying to get you back in. Asking {} once more.~Пробуем вернуть вас. Снова запрашиваем {}.
+Knocking...~Стучимся...
+Asking {} to let you in.~Просим {} впустить вас.
+Cancel~Отмена
+The others are still at the podium~Остальные ещё на подиуме
+The lobby opens again as soon as the host goes back to it.~Лобби откроется, когда хозяин в него вернётся.
+Leave~Уйти
+The room closes for everybody in it.~Комната закроется для всех.
+Close the room~Закрыть комнату
+The others stay and play.~Остальные продолжат играть.
+Leave the lobby?~Выйти из лобби?
+Lobby~Лобби
+LOBBY~ЛОББИ
+Change~Изменить
+Start~Старт
+Ready~Готов
+Friends join at {}~Друзья заходят по {}
+No network found. The port is {#}~Сеть не найдена. Порт {}
+Copy~Копировать
+Address copied~Адрес скопирован
+{} and {}~{} и {}
+{}, {} and {#} more~{}, {} и ещё {}
+{#} of {#} players~игроков {} из {}
+Waiting for {}~Ждём: {}
+Everybody is ready~Все готовы
+The host can start now~Хозяин может начинать
+Rules~Правила
+THE RULES~ПРАВИЛА
+Back to the garage~Назад в гараж
+{}: the others drive on~{}: остальные едут дальше
+Leave the match~Покинуть матч
+Pause~Пауза
+MENU~МЕНЮ
+PAUSED~ПАУЗА
+Resume~Продолжить
+Start over~Заново
+Back to the lobby~Назад в лобби
+End the match?~Закончить матч?
+Everybody goes back to the lobby.~Все вернутся в лобби.
+End the match~Закончить матч
+Close the room?~Закрыть комнату?
+The match ends for everybody in it.~Матч закончится для всех.
+WRECKS~ПОДБИЛ
+LOSSES~ПОТЕРИ
+DAMAGE~УРОН
+AIM~МЕТКОСТЬ
+ZONE~ЗОНА
+TIME~ВРЕМЯ
+BEST LAP~ЛУЧШИЙ КРУГ
+FINISH~ФИНИШ
+A DRAW~НИЧЬЯ
+1ST PLACE~1-Е МЕСТО
+2ND PLACE~2-Е МЕСТО
+3RD PLACE~3-Е МЕСТО
+{#}TH PLACE~{}-Е МЕСТО
+1ST~1-Й
+2ND~2-Й
+3RD~3-Й
+{#}TH~{}-Й
+{}   Sudden death~{}   До первой крови
+Results~Итоги
+Rematch~Реванш
+{#} cars~машин: {}
+{#} lap~кругов: {}
+{} bots~боты: {}
+{#} min~{} мин
+Cars~Машины
+You, your friends, and bots for the rest.~Вы, друзья и боты на остальные места.
+Bots~Боты
+How well they drive and aim.~Насколько хорошо они водят и целятся.
+Laps~Круги
+Rounds through the whole room.~Кругов по всей комнате.
+Length~Длительность
+The race ends at the latest after this.~Гонка закончится не позже этого.
+The match ends at the latest after this.~Матч закончится не позже этого.
+Play to~Играть до
+Whoever has this many first wins.~Кто первым наберёт столько, тот победил.
+No limit~Без лимита
+In teams~Командами
+Two teams share the points for the zone.~Две команды делят очки за зону.
+Friendly fire~Огонь по своим
+Team mates can hurt each other. Wrecking one costs a point.~Союзники могут ранить друг друга. Подбить своего — минус очко.
+Shuffle~Жребий
+The same number gives the same match: bots, places and pickups.~Одно и то же число даёт одинаковый матч: ботов, места и предметы.
+Roll~Бросить
+Aiming~Прицеливание
+Mouse speed~Скорость мыши
+How far the view turns for the same move of the mouse.~Насколько поворачивается обзор от движения мыши.
+Stick speed~Скорость стика
+How fast the right stick turns the view.~Как быстро правый стик крутит камеру.
+Up is down~Инверсия по вертикали
+Turns the up and down of the view around.~Меняет верх и низ обзора.
+Gamepad aim help~Помощь прицела (стик)
+With the stick the view slows down a little over a target.~Со стиком обзор чуть замедляется на цели.
+Feel~Ощущения
+Stick dead zone~Мёртвая зона стика
+Raise it if the car steers while nobody touches the stick.~Увеличьте, если машина рулит сама.
+Rumble~Вибрация
+How strongly the gamepad shakes.~Сила вибрации геймпада.
+Camera shake~Тряска камеры
+Hits and explosions shake the view.~Удары и взрывы трясут камеру.
+Left: keyboard and mouse. Right: gamepad. Press one, then the new key.~Слева клавиатура и мышь, справа геймпад. Нажмите и задайте новую кнопку.
+All keys as they were~Все кнопки по умолчанию
+Brings back the keys the game came with.~Возвращает исходные назначения.
+Reset~Сброс
+The stick cannot be changed~Стик не переназначается
+Press a key, a mouse button or turn the wheel~Нажмите клавишу, кнопку мыши или крутаните колесо
+Press a button on the gamepad~Нажмите кнопку на геймпаде
+Esc or Start cancels~Esc или Start — отмена
+{} was taken from {}~{} забрано у «{}»
+How all cars drive~Как ездят все машины
+Speed~Скорость
+Top speed, pull and boost of every car, the bots too.~Макс. скорость, тяга и ускорение всех машин, и ботов тоже.
+Grip~Сцепление
+How well the tyres hold. With less of it the cars slide.~Как держат шины. Чем меньше, тем сильнее заносы.
+Steering~Руление
+How fast a car turns, and how quickly its wheels follow your keys.~Как быстро машина поворачивает и отзывается на руль.
+Weight~Вес
+How heavily the cars sit on the floor. More keeps them down over bumps and jumps.~Как тяжело машины сидят на полу. Больше — меньше подпрыгивают.
+Bounce~Отскок
+How far crashes, shots and blasts throw the cars. 0% is not at all.~Как далеко машины отлетают от ударов и взрывов. 0% — никак.
+Help~Помощники
+Lane help~Удержание в полосе
+Steers a little toward the middle of a track until you steer against it. 0% is off.~Подруливает к середине трассы, пока вы не рулите против. 0% — выкл.
+Aim help~Помощь прицеливания
+Pulls the guns onto a car next to the crosshair, with the mouse too. 0% is off.~Доводит оружие на машину рядом с прицелом. 0% — выкл.
+Camera~Камера
+Height~Высота
+How high the camera sits. From higher up you see more of the way ahead.~Высота камеры. Выше — дальше видно дорогу.
+Distance~Расстояние
+How far the camera stays behind your car.~Насколько камера отстаёт от машины.
+Back to normal~Как было
+Everything on this page the way the game came.~Вернуть всё на этой странице.
+Picture~Графика
+Screen~Экран
+Sound~Звук
+Controls~Управление
+How good the room looks, and how hard the graphics card works for it.~Насколько красива комната и как тяжело видеочипу.
+The window, and how many pictures it shows in a second.~Окно и число кадров в секунду.
+How loud everything is. You hear a change at once.~Громкость. Изменения слышны сразу.
+How mouse and gamepad answer, and which key does what.~Отклик мыши и геймпада и назначение кнопок.
+Your name, and what is on the screen while you drive.~Ваше имя и что видно на экране в заезде.
+SETTINGS~НАСТРОЙКИ
+Off~Выкл.
+On~Вкл.
+Light, 85%~Лёгкое, 85%
+Quality, 75%~Качество, 75%
+Balanced, 65%~Баланс, 65%
+Performance, 50%~Скорость, 50%
+Shadow maps~Карты теней
+Some rays~Часть лучей
+All rays~Все лучи
+Reference~Эталон
+Performance~Производительность
+Light~Свет
+Lens and air~Оптика и воздух
+Miniature lens~Эффект миниатюры
+The macro lens of a toy photographer, for menus and garage: soft in front and behind.~Макрообъектив в меню и гараже: размытие спереди и сзади.
+Lens while driving~Оптика в заезде
+The same while you drive. Off: everything near and far is sharp.~То же во время езды. Выкл. — всё чёткое.
+Film grain~Зерно плёнки
+The fine noise of a film over the whole picture.~Мелкий плёночный шум поверх картинки.
+Sunbeams~Солнечные лучи
+Light and dust in the air.~Свет и пыль в воздухе.
+Glow~Свечение
+Bright lamps and explosions bleed a little light.~Яркие лампы и взрывы слегка светятся.
+Motion blur~Размытие в движении
+Fast things smear, as on film.~Быстрые предметы смазываются, как в кино.
+Detail~Детализация
+Automatic~Авто
+My own mix~Своё
+Quality~Качество
+Sets everything below at once. Automatic: what suits your graphics card, {}.~Задаёт всё ниже. Авто — под ваш видеочип: {}.
+Pixels of the picture. Fewer are faster, and stretched to fill the screen.~Пиксели картинки. Меньше — быстрее, растягивается на экран.
+Upscaling~Масштабирование
+Draws only a share of these pixels per side and works out the rest: faster, but softer.~Рисует часть пикселей и достраивает остальные: быстрее, но мягче.
+Hold frame rate~Держать частоту кадров
+Upscales by itself, but only for as long as the picture gets slower than this.~Само включает масштабирование, когда кадров меньше этого.
+{#} FPS~{} FPS
+Lowest share~Минимальная доля
+It never draws fewer pixels per side than this to hold the frame rate.~Ниже этой доли пикселей не опустится.
+Ray tracing~Трассировка лучей
+This graphics card cannot trace rays (missing: {}).~Этот видеочип не умеет трассировать лучи (нет: {}).
+Light bounces~Отражения света
+How often light goes from wall to wall.~Сколько раз свет отражается от стен.
+Ray resolution~Разрешение лучей
+50% sends out rays from one of every four pixels.~50% — лучи из каждого четвёртого пикселя.
+Clean up noise~Шумоподавление
+Turns the grainy rays into a smooth picture.~Делает зернистую картинку лучей гладкой.
+Sun shadow steps~Ступени солнечных теней
+With more steps the sun's shadows stay sharp from near to far.~Больше ступеней — чётче тени вдали.
+Soft corners~Мягкие углы
+Darkens where things touch and in crevices.~Затеняет стыки и щели.
+Contact shadows~Контактные тени
+Fine shadows right under small things.~Тонкие тени под мелкими предметами.
+Reflections~Отражения
+Shiny floors mirror what is on the screen.~Блестящий пол отражает происходящее.
+Shadow detail~Качество теней
+Size of the shadow maps.~Размер карт теней.
+Lamps with shadows~Лампы с тенями
+How many lamps and headlights throw shadows at the same time.~Сколько ламп и фар одновременно дают тени.
+Surface detail~Текстуры
+Size of the textures. Takes effect at the next start.~Размер текстур. Применится после перезапуска.
+Model detail~Детализация моделей
+How far away models keep their full shape.~Как далеко модели сохраняют форму.
+Particles~Частицы
+Smoke, sparks, fluff and splinters.~Дым, искры, пух и щепки.
+On the scoreboard, and for the others in a network game.~В таблице и для других в сетевой игре.
+While driving~В заезде
+Size of all instruments.~Размер всех приборов.
+Opacity~Непрозрачность
+How solid the instruments are.~Насколько приборы непрозрачны.
+Only the essentials~Только главное
+Crosshair, damage and what the mode needs, nothing else.~Прицел, урон и нужное режиму — и всё.
+Colour-blind help~Режим для дальтоников
+Teams differ by shape as well as by colour.~Команды различаются не только цветом, но и формой.
+Frame times and what the graphics card is doing. F3 does the same.~Время кадра и чем занят видеочип.
+Window~Окно
+Fullscreen fills the screen. The resolution of the picture is on the page Picture.~Полный экран занимает всё. Разрешение — на вкладке «Графика».
+Window size~Размер окна
+The menus keep to the middle on very wide screens.~На очень широких экранах меню держатся в центре.
+Vertical sync~Верт. синхронизация
+Waits for the screen: no tearing, a little more delay.~Ждёт экран: нет разрывов, чуть больше задержка.
+Frame limit~Лимит кадров
+Never draws faster than this. Keeps the computer cool and quiet.~Не рисует быстрее этого. Меньше греется.
+Automatic takes the fastest one that is not busy, now {}. Counts from the next start.~Авто берёт самый быстрый свободный, сейчас {}. Со следующего запуска.
+Windowed~В окне
+Fullscreen~Полный экран
+Everything~Всё
+On top of all the others.~Общая громкость.
+Music~Музыка
+The band in the toy radio.~Оркестр в игрушечном радио.
+Engines~Моторы
+Motors, belts and hover fans.~Моторы, ремни и вентиляторы.
+Effects~Эффекты
+Weapons, crashes, tyres and explosions.~Оружие, удары, шины и взрывы.
+The room~Комната
+Birds outside, the clock, the fan.~Птицы за окном, часы, вентилятор.
+Menu and announcer~Меню и диктор
+Clicks, and the voice that counts down.~Щелчки и голос отсчёта.
+Quiet in the background~Тишина в фоне
+Silence while another window is in front.~Молчать, пока игра свёрнута.
+Match setup~Настройка матча
+SET UP A MATCH~НОВЫЙ МАТЧ
+Echo~Эхо
+ENTER~ВВОД
+ON~ВКЛ
+OFF~ВЫКЛ
+Player's {}~{} игрока
+{}'s {}~{2} — {1}
+How every car drives, how much the game helps you, and where the camera sits. Online all cars drive the usual way.~Как ездят машины, насколько помогает игра и где висит камера. По сети все ездят одинаково.
+All rays: light, shadows and reflections as in a real room. Some rays: about twice as fast. Shadow maps: fastest.~Все лучи: свет, тени и отражения как в настоящей комнате. Часть лучей: примерно вдвое быстрее. Карты теней: быстрее всего.
+Caps Lock~Caps Lock
+Page Up~Page Up
+Page Down~Page Down
+{#} seconds~{} с
+km/h~км/ч
+Top speed +{#}%~Скорость +{}%
+Top speed -{#}%~Скорость −{}%
+Top speed −{#}%~Скорость −{}%
+Acceleration +{#}%~Разгон +{}%
+Acceleration -{#}%~Разгон −{}%
+Acceleration −{#}%~Разгон −{}%
+Boost +{#}%~Ускорение +{}%
+Boost -{#}%~Ускорение −{}%
+Boost −{#}%~Ускорение −{}%
+Grip, wood +{#}%~Сцепление на дереве +{}%
+Grip, wood -{#}%~Сцепление на дереве −{}%
+Grip, wood −{#}%~Сцепление на дереве −{}%
+Grip, rug +{#}%~Сцепление на ковре +{}%
+Grip, rug -{#}%~Сцепление на ковре −{}%
+Grip, rug −{#}%~Сцепление на ковре −{}%
+Grip, track +{#}%~Сцепление на трассе +{}%
+Grip, track -{#}%~Сцепление на трассе −{}%
+Grip, track −{#}%~Сцепление на трассе −{}%
+Firepower +{#}%~Урон +{}%
+Firepower -{#}%~Урон −{}%
+Firepower −{#}%~Урон −{}%
+Stays cool +{#}%~Охлаждение +{}%
+Stays cool -{#}%~Охлаждение −{}%
+Stays cool −{#}%~Охлаждение −{}%
+Armor +{#}%~Броня +{}%
+Armor -{#}%~Броня −{}%
+Armor −{#}%~Броня −{}%
+Ramming +{#}%~Таран +{}%
+Ramming -{#}%~Таран −{}%
+Ramming −{#}%~Таран −{}%
+DRAG~ТЯНИ

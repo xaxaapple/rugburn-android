@@ -47,7 +47,7 @@ final class Drivers {
 
     static Driver importZip(Context c, Uri uri) throws IOException {
         File dir = new File(root(c), "d" + System.currentTimeMillis());
-        if (!dir.mkdirs()) throw new IOException("не удалось создать папку");
+        if (!dir.mkdirs()) throw new IOException(L.t("не удалось создать папку", "could not create the folder"));
         long total = 0;
         try (InputStream raw = c.getContentResolver().openInputStream(uri);
              ZipInputStream zip = new ZipInputStream(raw)) {
@@ -60,7 +60,7 @@ final class Drivers {
                 try (OutputStream out = new FileOutputStream(new File(dir, name))) {
                     for (int n; (n = zip.read(buffer)) > 0; ) {
                         total += n;
-                        if (total > 256L << 20) throw new IOException("архив слишком большой");
+                        if (total > 256L << 20) throw new IOException(L.t("архив слишком большой", "the archive is too large"));
                         out.write(buffer, 0, n);
                     }
                 }
@@ -72,7 +72,7 @@ final class Drivers {
         Driver driver = read(dir);
         if (driver == null) {
             delete(dir);
-            throw new IOException("это не пакет AdrenoTools: нет meta.json с libraryName");
+            throw new IOException(L.t("это не пакет AdrenoTools: нет meta.json с libraryName", "not an AdrenoTools package: no meta.json with libraryName"));
         }
         return driver;
     }

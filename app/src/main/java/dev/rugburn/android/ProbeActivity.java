@@ -29,9 +29,13 @@ public final class ProbeActivity extends Activity {
                 handle = Bridge.openDriver(getApplicationInfo().nativeLibraryDir + "/",
                     d.dir.getAbsolutePath() + "/", d.library);
             if (handle == 0) {
-                text.setText("Не удалось загрузить выбранный драйвер.");
+                text.setText(L.t("Не удалось загрузить выбранный драйвер.", "Could not load the selected driver."));
                 return;
             }
+        }
+        try {
+            android.system.Os.setenv("RUGBURN_LANG", java.util.Locale.getDefault().getLanguage(), true);
+        } catch (android.system.ErrnoException ignored) {
         }
         text.setText(Bridge.probe(handle));
     }
