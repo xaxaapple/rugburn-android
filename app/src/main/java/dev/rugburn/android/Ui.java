@@ -110,6 +110,12 @@ final class Ui {
     /** "‹ value ›", as in the game's own settings. */
     void stepper(LinearLayout to, String label, String[] items, int at, IntConsumer changed) {
         LinearLayout row = row(to, label);
+        // The name's column is at least as wide as its longest word, so that no word is ever cut
+        // in two; the value takes what is left.
+        TextView name = (TextView) row.getChildAt(0);
+        float longest = 0;
+        for (String word : label.split(" ")) longest = Math.max(longest, name.getPaint().measureText(word));
+        name.setLayoutParams(new LinearLayout.LayoutParams(Math.max(dp(112), (int) Math.ceil(longest) + dp(8)), -2));
         int[] now = {Math.max(0, Math.min(items.length - 1, at))};
         TextView value = text(items[now[0]], 13, display, INK);
         value.setGravity(Gravity.CENTER);
@@ -121,7 +127,7 @@ final class Ui {
             changed.accept(now[0]);
         };
         row.addView(button("‹", 18, SAND, () -> step.accept(-1)), new LinearLayout.LayoutParams(dp(44), dp(44)));
-        LinearLayout.LayoutParams middle = new LinearLayout.LayoutParams(dp(230), -2);
+        LinearLayout.LayoutParams middle = new LinearLayout.LayoutParams(0, -2, 1);
         middle.setMargins(dp(4), 0, dp(4), 0);
         row.addView(value, middle);
         row.addView(button("›", 18, SAND, () -> step.accept(1)), new LinearLayout.LayoutParams(dp(44), dp(44)));
@@ -165,7 +171,7 @@ final class Ui {
             public void onStartTrackingTouch(SeekBar s) {}
             public void onStopTrackingTouch(SeekBar s) {}
         });
-        row.addView(bar, new LinearLayout.LayoutParams(dp(230), -2));
+        row.addView(bar, new LinearLayout.LayoutParams(0, -2, 1.1f));
         row.addView(value, new LinearLayout.LayoutParams(dp(56), -2));
     }
 
@@ -215,10 +221,18 @@ final class Ui {
 
         @Override
         protected void onDraw(Canvas c) {
-            float size = Math.min(getWidth() * 0.34f, getHeight() * 0.42f);
-            word(c, L.t("МАСШТАБ 1:64", "1:64 SCALE"), size * 0.2f, size * 0.55f, size * 0.3f, 0xff9cc0ff, BLUE);
-            word(c, "RUG", size * 0.2f, size * 1.38f, size, 0xffffe98a, ORANGE);
-            word(c, "BURN", size * 0.55f, size * 2.13f, size, 0xffffe98a, ORANGE);
+            String scale = L.t("МАСШТАБ 1:64", "1:64 SCALE");
+            // Sized from the letters themselves, outlines included, so that nothing is cut off.
+            paint.setTextSize(100);
+            float wide = Math.max(Math.max(paint.measureText("RUG"), paint.measureText("BURN") + 30),
+                paint.measureText(scale) * 0.3f) / 100 + 0.34f;
+            float tall = 2.62f;
+            float size = Math.min(getWidth() / wide, getHeight() / tall);
+            float x = (getWidth() - size * wide) / 2 + size * 0.14f;
+            float y = (getHeight() - size * tall) / 2;
+            word(c, scale, x, y + size * 0.36f, size * 0.3f, 0xff9cc0ff, BLUE);
+            word(c, "RUG", x, y + size * 1.36f, size, 0xffffe98a, ORANGE);
+            word(c, "BURN", x + size * 0.3f, y + size * 2.44f, size, 0xffffe98a, ORANGE);
         }
     }
 }

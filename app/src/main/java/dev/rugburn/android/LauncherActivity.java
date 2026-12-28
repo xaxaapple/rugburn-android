@@ -198,7 +198,7 @@ public final class LauncherActivity extends Activity {
         toggle(L.t("Адаптивные триггеры и HD-вибрация", "Adaptive triggers and HD haptics"), "dualsense", false);
         slider(L.t("Сила HD-вибрации", "HD haptics strength"), "dsgain", 0, 150, 100);
         slider(L.t("Сила триггеров", "Trigger strength"), "dstrigger", 0, 100, 100);
-        action(L.t("ПРОВЕРИТЬ ГЕЙМПАД (5 СЕК)", "TEST THE PAD (5 S)"), Ui.BLUE, this::testPad);
+        action(L.t("ПРОВЕРИТЬ ГЕЙМПАД (13 СЕК)", "TEST THE PAD (13 S)"), Ui.BLUE, this::testPad);
         info = ui.note(page, message);
     }
 
@@ -221,11 +221,12 @@ public final class LauncherActivity extends Activity {
     }
 
     private void testPad() {
-        say(L.t("Проверяю… держите триггеры: сначала они станут тугими.", "Testing… hold the triggers: they turn stiff first."));
+        say(L.t("Держите оба триггера: паркет, ковёр, трасса, прыжок, тормоз, рельсотрон, взрыв.",
+            "Hold both triggers: wood, carpet, track, jump, brakes, rail gun, explosion."));
         String program = getApplicationInfo().nativeLibraryDir + "/libdshelper.so";
         String command = "'" + program + "' " + prefs.getInt("dsgain", 100) + " " + prefs.getInt("dstrigger", 100) + " --test";
         new Thread(() -> {
-            String answer = Root.run(command, 15);
+            String answer = Root.run(command, 25);
             String verdict;
             if (answer == null) verdict = L.t("Root не получен: нет su или в KernelSU не разрешён доступ.",
                 "No root: there is no su, or KernelSU has not granted it.");

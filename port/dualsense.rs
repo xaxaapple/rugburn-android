@@ -103,9 +103,93 @@ fn event(cue: &FxCue, body: &Body) -> Option<(&'static str, f32, f32)> {
         FxCue::TirePopped { slot, .. } if slot == own => ("tire", 1.0, 0.0),
         FxCue::PickedUp { slot, .. } if slot == own => ("pickup", 1.0, 0.0),
         FxCue::LockOn { target, .. } if target == own => ("lock", 1.0, 0.0),
+        FxCue::Announce(Announcement::Countdown(_)) => ("tick", 1.0, 0.0),
+        FxCue::Announce(Announcement::Go) => ("go", 1.0, 0.0),
+        FxCue::Crushed { victim, .. } if victim == own => ("crush", 1.0, 0.0),
+        FxCue::Ignited { slot, .. } if slot == own => ("ignite", 1.0, 0.0),
+        FxCue::EmpPulse { point, radius, .. } => {
+            let near = 1.0 - share(radius * 0.5, radius * 1.5, body.position.distance(point));
+            ("emp", near, body.side(point))
+        }
+        FxCue::PropBroken { point, .. } => ("break", 1.0 - share(2.0, 9.0, body.position.distance(point)), body.side(point)),
         _ => return None,
     })
     .filter(|(_, strength, _)| *strength > 0.02)
+}
+
+type Car = (
+    &'static Vehicle,
+    &'static VehicleStats,
+    &'static VehicleState,
+    &'static Wheels,
+    &'static Loadout,
+    &'static DriveInput,
+    &'static Transform,
+    Option<&'static PrimaryState>,
+    Option<&'static SecondaryState>,
+);
+
+/// The line the helper's `parse_car` reads.
+fn picture((vehicle, stats, state, wheels, loadout, input, _, primary, secondary): (
+    &Vehicle,
+    &VehicleStats,
+    &VehicleState,
+    &Wheels,
+    &Loadout,
+    &DriveInput,
+    &Transform,
+    Option<&PrimaryState>,
+    Option<&SecondaryState>,
+)) -> String {
+    let specs = vehicle.shell.spec().wheels;
+    let weapon = match loadout.primary {
+        PrimaryWeapon::NailGatling => 0,
+        PrimaryWeapon::Mortar => 1,
+        PrimaryWeapon::RailZapper => 2,
+        PrimaryWeapon::Torch => 3,
+        PrimaryWeapon::SawLauncher => 4,
+    };
+    let mut line = format!(
+        "S {:.2} {:.3} {} {:.2} {:.2} {:.2} {} {:.2} {} {:.2} {:.2} {} {:.2} {} {:.2} {weapon} {:.2} {}",
+        state.speed.abs(),
+        (state.speed.abs() / stats.top_speed.max(1.0)).min(1.0),
+        if state.speed < 0.0 { -1 } else { 1 },
+        input.throttle.max(0.0),
+        (-input.throttle).max(0.0),
+        state.rpm,
+        state.gear,
+        state.shift,
+        u8::from(state.boosting),
+        state.air_time,
+        state.heat,
+        u8::from(state.overheated),
+        state.skid,
+        u8::from(primary.is_some_and(|p| p.firing)),
+        primary.map_or(0.0, |p| p.charge),
+        secondary.map_or(0.0, |s| s.lock_progress),
+        specs.len(),
+    );
+    for (wheel, spec) in wheels.each.iter().zip(specs) {
+        use std::fmt::Write;
+        let _ = write!(
+            line,
+            " {} {} {:.2} {:.2} {:.3} {}",
+            u8::from(wheel.contact),
+            wheel.surface as u8,
+            wheel.slip,
+            wheel.load,
+            wheel.compression / spec.travel.max(0.01),
+            if spec.pos.x < -0.05 {
+                -1
+            } else if spec.pos.x > 0.05 {
+                1
+            } else {
+                0
+            },
+        );
+    }
+    line.push('\n');
+    line
 }
 
 fn tell(
@@ -113,13 +197,13 @@ fn tell(
     grip: Res<Grip>,
     pad: Res<ActivePad>,
     seat: Query<&Combatant, With<LocalPlayer>>,
-    cars: Query<(&VehicleStats, &VehicleState, &DriveInput, &Transform), With<LocalVehicle>>,
+    cars: Query<Car, With<LocalVehicle>>,
     mut last: Local<Option<Body>>,
     mut cues: MessageReader<FxCue>,
     mut was_live: Local<bool>,
 ) {
     let car = cars.single().ok();
-    if let (Ok(seat), Some((stats, _, _, at))) = (seat.single(), car) {
+    if let (Ok(seat), Some((_, stats, _, _, _, _, at, _, _))) = (seat.single(), car) {
         *last = Some(Body {
             slot: seat.slot,
             mass: stats.mass,
@@ -143,21 +227,7 @@ fn tell(
             let _ = link.0.try_send(format!("E {kind} {strength:.2} {side:.2}\n"));
         }
     }
-    let line = match car {
-        Some((stats, state, input, _)) => format!(
-            "S {:.2} {:.2} {:.2} {} {:.2} {} {:.2} {:.2}\n",
-            (state.speed.abs() / stats.top_speed.max(1.0)).min(1.0),
-            state.load,
-            state.rpm,
-            u8::from(state.boosting),
-            state.skid,
-            u8::from(state.grounded > 0),
-            input.throttle.max(0.0),
-            (-input.throttle).max(0.0),
-        ),
-        None => "Z\n".into(),
-    };
-    let _ = link.0.try_send(line);
+    let _ = link.0.try_send(car.map_or_else(|| "Z\n".into(), picture));
 }
 
 pub fn plugin(app: &mut App) {
