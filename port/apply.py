@@ -24,8 +24,9 @@ edit(client, 'arboard = { version = "3.6", default-features = false, features = 
 edit("crates/render_rt/Cargo.toml", '    "x11",\n    "wayland",\n', '')
 
 shutil.copy(HERE / "android.rs", ROOT / "crates/game_client/src/android.rs")
+shutil.copy(HERE / "dualsense.rs", ROOT / "crates/game_client/src/dualsense.rs")
 main = "crates/game_client/src/main.rs"
-edit(main, "mod app;\n", "#[cfg(target_os = \"android\")]\nmod android;\nmod app;\n")
+edit(main, "mod app;\n", "#[cfg(target_os = \"android\")]\nmod android;\n#[cfg(target_os = \"android\")]\nmod dualsense;\nmod app;\n")
 with open(ROOT / main, "a") as f:
     f.write('''
 /// Where GameActivity enters. The Java side has set the environment before loading us.

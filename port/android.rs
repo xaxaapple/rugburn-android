@@ -258,7 +258,10 @@ fn tell(grip: Res<Grip>, mut rumbles: MessageReader<GamepadRumbleRequest>) {
             let strength = intensity.strong_motor.max(intensity.weak_motor);
             let strength = (strength.clamp(0.0, 1.0) * 255.0) as i32;
             let millis = duration.as_millis().min(2000) as i32;
-            RUMBLE.store((strength << 16) | millis, Ordering::Relaxed);
+            // With the helper on the controller, the game's events reach it as HD haptics.
+            if touching() || !crate::dualsense::ready() {
+                RUMBLE.store((strength << 16) | millis, Ordering::Relaxed);
+            }
         }
     }
 }
@@ -311,7 +314,7 @@ pub fn plugin(app: &mut App) {
     if !app.is_plugin_added::<FrameTimeDiagnosticsPlugin>() {
         app.add_plugins(FrameTimeDiagnosticsPlugin::default());
     }
-    app.add_plugins(crate::i18n::plugin);
+    app.add_plugins((crate::i18n::plugin, crate::dualsense::plugin));
     app.add_systems(Update, (measure, hide_key_hints));
     app.add_systems(PreUpdate, feed.before(InputSystems))
         .add_systems(Last, tell);

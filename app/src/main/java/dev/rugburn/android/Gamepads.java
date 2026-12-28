@@ -46,15 +46,32 @@ final class Gamepads {
         if (!isPad(e.getDevice())) return false;
         int bit = bit(e.getKeyCode());
         if (bit < 0) return false;
+        // A trigger that has a travel also says "pressed" at its first millimetre. Taking that
+        // would turn every touch into full throttle.
+        if ((bit == 6 || bit == 7) && analog(e.getDevice(), bit == 6)) {
+            send(e.getDeviceId());
+            return true;
+        }
         if (e.getAction() == KeyEvent.ACTION_DOWN) keys |= 1 << bit;
         else keys &= ~(1 << bit);
         send(e.getDeviceId());
         return true;
     }
 
+    private static boolean analog(InputDevice d, boolean left) {
+        return d.getMotionRange(left ? MotionEvent.AXIS_LTRIGGER : MotionEvent.AXIS_RTRIGGER) != null
+            || d.getMotionRange(left ? MotionEvent.AXIS_BRAKE : MotionEvent.AXIS_GAS) != null;
+    }
+
     private static float axis(MotionEvent e, int axis) {
         float v = e.getAxisValue(axis);
         return Math.abs(v) < 0.05f ? 0 : v;
+    }
+
+    /** A trigger's travel, 0 to 1, with a sliver of dead zone so that a resting finger is nothing. */
+    private static float travel(MotionEvent e, int axis, int other) {
+        float v = Math.max(e.getAxisValue(axis), e.getAxisValue(other));
+        return v < 0.02f ? 0 : Math.min(1, (v - 0.02f) / 0.96f);
     }
 
     boolean motion(MotionEvent e) {
@@ -63,8 +80,8 @@ final class Gamepads {
         ly = -axis(e, MotionEvent.AXIS_Y);
         rx = axis(e, MotionEvent.AXIS_Z);
         ry = -axis(e, MotionEvent.AXIS_RZ);
-        lt = Math.max(axis(e, MotionEvent.AXIS_LTRIGGER), axis(e, MotionEvent.AXIS_BRAKE));
-        rt = Math.max(axis(e, MotionEvent.AXIS_RTRIGGER), axis(e, MotionEvent.AXIS_GAS));
+        lt = travel(e, MotionEvent.AXIS_LTRIGGER, MotionEvent.AXIS_BRAKE);
+        rt = travel(e, MotionEvent.AXIS_RTRIGGER, MotionEvent.AXIS_GAS);
         float hx = e.getAxisValue(MotionEvent.AXIS_HAT_X), hy = e.getAxisValue(MotionEvent.AXIS_HAT_Y);
         hat = (hy < -0.5f ? 1 << 13 : 0) | (hy > 0.5f ? 1 << 14 : 0)
             | (hx < -0.5f ? 1 << 15 : 0) | (hx > 0.5f ? 1 << 16 : 0);

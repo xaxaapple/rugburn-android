@@ -33,8 +33,12 @@ public final class GameActivity extends com.google.androidgamesdk.GameActivity {
             // The game only logs trouble by itself; which chip and which rays it found matter here.
             Os.setenv("RUST_LOG", "info,wgpu_hal=warn,wgpu_core=warn,naga=warn", true);
             // Turnip reads this itself. Unstable Adreno 8xx drivers lose the device without it.
-            String[] turnip = {"sysmem,flushall", "sysmem", ""};
-            String debug = turnip[prefs.getInt("turnip", 0)];
+            String[] turnip = {"sysmem,flushall", "sysmem", "", "sysmem,syncdraw", "sysmem,nolrz"};
+            String debug = prefs.getString("tudebug", "");
+            if (debug.isEmpty()) debug = turnip[prefs.getInt("turnip", 0)];
+            if (prefs.getBoolean("dualsense", false))
+                Os.setenv("RUGBURN_DUALSENSE", getApplicationInfo().nativeLibraryDir + "/libdshelper.so\n"
+                    + prefs.getInt("dsgain", 100) + "\n" + prefs.getInt("dstrigger", 100), true);
             if (!debug.isEmpty()) Os.setenv("TU_DEBUG", debug, true);
             if (prefs.getInt("quality", 0) == 3) Os.setenv("RUGBURN_NO_RT", "1", true);
             android.util.Log.i("rugburn", "start: quality=" + prefs.getInt("quality", 0) + " scale="
@@ -144,6 +148,27 @@ public final class GameActivity extends com.google.androidgamesdk.GameActivity {
         }
     };
 
+    private Thread stats;
+
+    /** Every ten seconds a line in the log: how hot, and with root how busy and fast the GPU is. */
+    private void watch(boolean root) {
+        stats = new Thread(() -> {
+            PowerManager power = getSystemService(PowerManager.class);
+            try {
+                while (true) {
+                    Thread.sleep(10000);
+                    String gpu = root ? Root.run("cd /sys/class/kgsl/kgsl-3d0 && cat gpu_busy_percentage gpuclk max_gpuclk", 5) : null;
+                    android.util.Log.i("rugburn", "heat: status " + power.getCurrentThermalStatus()
+                        + " headroom " + power.getThermalHeadroom(0)
+                        + (gpu == null ? "" : " gpu busy/clock/max " + gpu.trim().replace('\n', ' ')));
+                }
+            } catch (InterruptedException stop) {
+                // The game went to the background.
+            }
+        });
+        stats.start();
+    }
+
     private void vibrate(int strength, int millis) {
         if (strength <= 0 || millis <= 0) return;
         Vibrator v = pads.padVibrator();
@@ -168,11 +193,13 @@ public final class GameActivity extends com.google.androidgamesdk.GameActivity {
     protected void onResume() {
         super.onResume();
         handler.post(poll);
+        watch(getSharedPreferences("launcher", MODE_PRIVATE).getBoolean("rootstats", false));
     }
 
     @Override
     protected void onPause() {
         handler.removeCallbacks(poll);
+        if (stats != null) stats.interrupt();
         touch.release();
         pads.release();
         super.onPause();
